@@ -18,24 +18,24 @@ namespace ZergChess {
 
 	// I use FEN notation to encode the board
 	enum class PawnType : char {
-			Empty = '.',
+			EMPTY = '.',
 			// black pieces
-			BlackPawn = 'p',
-			BlackKnight = 'n',
-			BlackRook = 'r',
-			BlackBishop = 'b',
-			BlackQueen = 'q',
-			BlackKing = 'k',
+			BLACK_PAWN = 'p',
+			BLACK_KNIGHT = 'n',
+			BLACK_ROOK = 'r',
+			BLACK_BISHOP = 'b',
+			BLACK_QUEEN = 'q',
+			BLACK_KING = 'k',
 			// white pieces
-			WhitePawn = 'P',
-			WhiteKnight = 'N',
-			WhiteRook = 'R',
-			WhiteBishop = 'B',
-			WhiteQueen = 'Q',
-			WhiteKing = 'K',
+			WHITE_PAWN = 'P',
+			WHITE_KNIGHT = 'N',
+			WHITE_ROOK = 'R',
+			WHITE_BISHOP = 'B',
+			WHITE_QUEEN = 'Q',
+			WHITE_KING = 'K',
 		};
 
-	bool is_empty(PawnType pt);
-	char to_char(PawnType pt);
-	PawnType from_char(char c);
+	bool isEmpty(PawnType pt);
+	char toChar(PawnType pt);
+	PawnType fromChar(char c);
 }
