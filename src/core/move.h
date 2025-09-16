@@ -33,8 +33,8 @@ struct Move {
     static Move fromString(std::string_view pMoveStr);
     
     bool isValid() const;
-    static Move create_en_passant(Coordinate pFrom, Coordinate pTo, PawnType pPiece);
-    static Move create_promotion(Coordinate pFrom, Coordinate pTo, PawnType pPiece, PawnType pPromotionPiece);
+    static Move createEnPassant(Coordinate pFrom, Coordinate pTo, PawnType pPiece);
+    static Move createPromotion(Coordinate pFrom, Coordinate pTo, PawnType pPiece, PawnType pPromotionPiece);
     
     bool operator==(const Move& pOther) const;
     bool operator!=(const Move& pOther) const;

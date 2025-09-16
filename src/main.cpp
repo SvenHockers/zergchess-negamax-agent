@@ -2,6 +2,17 @@
 // Created by Sven Hockers on 03/09/2025.
 //
 
-int main () {
-	return 0;
+#include "core/cli_interface.h"
+#include "core/parser.h"
+#include <iostream>
+
+int main() {
+    ZergChess::initConsole();
+    try {
+        ZergChess::CLIInterface::runGame();
+    } catch (const std::exception& pE) {
+        std::cerr << "Error: " << pE.what() << std::endl;
+        return 1;
+    }
+    return 0;
 }
