@@ -17,13 +17,13 @@ namespace ZergChess {
 	struct GameState;
 
 void initConsole();
-void parseFen(GameState& state, std::string_view fen);
-std::string createFen(const GameState& state);
+void parseFen(GameState& pState, std::string_view pFen);
+std::string createFen(const GameState& pState);
 	
-std::string board(const GameState& state);
+std::string board(const GameState& pState);
 	
-bool isValidFen(std::string_view fen);
+bool isValidFen(std::string_view pFen);
 
-std::string getPieceIcon(PawnType piece);
+std::string getPieceIcon(PawnType pPiece);
 }
 
