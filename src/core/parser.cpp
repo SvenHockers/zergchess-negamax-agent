@@ -43,22 +43,22 @@ static std::map<PawnType, std::string> pieceIcons = {
 	{PawnType::WHITE_QUEEN, "\u2655"}
 };
 
-void parseFen(GameState& state, std::string_view fen) {
-	state = GameState::fromFen(fen);
+void parseFen(GameState& pState, std::string_view pFen) {
+	pState = GameState::fromFen(pFen);
 }
 
-std::string createFen(const GameState& state) {
-	return state.toFen();
+std::string createFen(const GameState& pState) {
+	return pState.toFen();
 }
 
-std::string board(const GameState& state) {
+std::string board(const GameState& pState) {
 	std::ostringstream board;
 	
 	for (int row = 7; row >= 0; --row) {
 		board << " " << (row + 1) << " ";
 		for (int col = 0; col < 5; ++col) {
-			PawnType piece = state.mBoard[row][col];
-			board << " " << getPieceIcon(piece) << " ";
+			PawnType pPiece = pState.mBoard[row][col];
+			board << " " << getPieceIcon(pPiece) << " ";
 		}
 		board << "\n";
 	}
@@ -72,17 +72,17 @@ std::string board(const GameState& state) {
 	return board.str();
 }
 
-bool isValidFen(std::string_view fen) {
+bool isValidFen(std::string_view pFen) {
 	try {
-		GameState testState = GameState::fromFen(fen);
+		GameState testState = GameState::fromFen(pFen);
 			return true;
 		} catch (...) {
 			return false;
 		}
 	}
 
-std::string getPieceIcon(PawnType piece) {
-	auto it = pieceIcons.find(piece);
+std::string getPieceIcon(PawnType pPiece) {
+	auto it = pieceIcons.find(pPiece);
 	if (it != pieceIcons.end()) {
 		return it->second;
 	}
