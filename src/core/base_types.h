@@ -35,7 +35,7 @@ namespace ZergChess {
 			WHITE_KING = 'K',
 		};
 
-	bool isEmpty(PawnType pt);
-	char toChar(PawnType pt);
-	PawnType fromChar(char c);
+	bool isEmpty(PawnType pType);
+	char toChar(PawnType pType);
+	PawnType fromChar(char pChar);
 }
