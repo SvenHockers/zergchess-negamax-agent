@@ -19,7 +19,7 @@ enum class Command {
     UNKNOWN
 };
 
-class CLIInterface {
+class CLI {
 public:
     static void runGame(const std::string& pFen = "");
     static std::string promptForFen();

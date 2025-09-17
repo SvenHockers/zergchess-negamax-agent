@@ -57,8 +57,8 @@ std::string board(const GameState& pState) {
 	for (int row = 7; row >= 0; --row) {
 		board << " " << (row + 1) << " ";
 		for (int col = 0; col < 5; ++col) {
-			PawnType pPiece = pState.mBoard[row][col];
-			board << " " << getPieceIcon(pPiece) << " ";
+			PawnType Piece = pState.mBoard[row][col];
+			board << " " << getPieceIcon(Piece) << " ";
 		}
 		board << "\n";
 	}
