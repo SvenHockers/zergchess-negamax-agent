@@ -9,7 +9,8 @@
 int main() {
     ZergChess::initConsole();
     try {
-        ZergChess::CLIInterface::runGame();
+        std::string initFen = ZergChess::CLI::promptForFen();
+        ZergChess::CLI::runGame(initFen);
     } catch (const std::exception& pE) {
         std::cerr << "Error: " << pE.what() << std::endl;
         return 1;
