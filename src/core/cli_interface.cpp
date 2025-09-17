@@ -18,7 +18,7 @@
 
 namespace ZergChess {
 
-void CLIInterface::runGame(const std::string& pFen) {
+void CLI::runGame(const std::string& pFen) {
     std::string gameFen = pFen.empty() ? promptForFen() : pFen;
     GameState state = GameState::fromFen(gameFen);
     
@@ -46,11 +46,11 @@ void CLIInterface::runGame(const std::string& pFen) {
     }
 }
 
-void CLIInterface::displayBoard(const GameState& pState) {
+void CLI::displayBoard(const GameState& pState) {
     std::cout << board(pState) << "\n";
 }
 
-void CLIInterface::displayGameStatus(const GameState& pState) {
+void CLI::displayGameStatus(const GameState& pState) {
     std::cout << "\n";
     std::cout << "Current FEN: " << pState.toFen() << "\n";
     std::cout << "Move: " << pState.mFullmoveNumber << "\n";
@@ -64,7 +64,7 @@ void CLIInterface::displayGameStatus(const GameState& pState) {
     std::cout << "\n";
 }
 
-void CLIInterface::displayGameOver(const GameState& pState) {
+void CLI::displayGameOver(const GameState& pState) {
     clearScreen();
     displayHeader();
     displayBoard(pState);
@@ -86,7 +86,7 @@ void CLIInterface::displayGameOver(const GameState& pState) {
     }
 }
 
-void CLIInterface::displayHelp() {
+void CLI::displayHelp() {
     std::cout << "\n=== Help ===\n";
     std::cout << "Move format: e2-e4 (from-to)\n";
     std::cout << "Promotion: e7-e8=Q (add =PieceType)\n";
@@ -100,7 +100,7 @@ void CLIInterface::displayHelp() {
     std::cin.ignore();
 }
 
-void CLIInterface::displayMoveResult(const std::string& pMove, bool pSuccess, const std::string& pMessage) {
+void CLI::displayMoveResult(const std::string& pMove, bool pSuccess, const std::string& pMessage) {
     if (pSuccess) {
         std::cout << "✓ " << pMove;
         if (!pMessage.empty()) {
@@ -115,7 +115,7 @@ void CLIInterface::displayMoveResult(const std::string& pMove, bool pSuccess, co
     std::cout << "\n";
 }
 
-std::string CLIInterface::getUserInput() {
+std::string CLI::getUserInput() {
     std::string input;
     std::cout << "Enter move or command: ";
     std::getline(std::cin, input);
@@ -126,7 +126,7 @@ std::string CLIInterface::getUserInput() {
     return input;
 }
 
-Command CLIInterface::parseCommand(const std::string& pInput) {
+Command CLI::parseCommand(const std::string& pInput) {
     if (pInput == "help" || pInput == "h" || pInput == "?") return Command::HELP;
     if (pInput == "quit" || pInput == "q" || pInput == "exit" || pInput == ":q") return Command::QUIT;
     if (pInput == "undo" || pInput == "u") return Command::UNDO;
@@ -135,7 +135,7 @@ Command CLIInterface::parseCommand(const std::string& pInput) {
     return Command::MOVE;
 }
 
-void CLIInterface::handleCommand(Command pCmd, const std::string& pInput, GameState& pState) {
+void CLI::handleCommand(Command pCmd, const std::string& pInput, GameState& pState) {
     switch (pCmd) {
         case Command::HELP:
             displayHelp();
@@ -179,18 +179,18 @@ void CLIInterface::handleCommand(Command pCmd, const std::string& pInput, GameSt
     }
 }
 
-void CLIInterface::processCommand(const std::string& pInput, GameState& pState) {
+void CLI::processCommand(const std::string& pInput, GameState& pState) {
     Command cmd = parseCommand(pInput);
     handleCommand(cmd, pInput, pState);
 }
 
-void CLIInterface::displayFen(const GameState& pState) {
+void CLI::displayFen(const GameState& pState) {
     std::cout << "\nCurrent FEN: " << pState.toFen() << "\n";
     std::cout << "Press Enter to continue...";
     std::cin.ignore();
 }
 
-void CLIInterface::clearScreen() {
+void CLI::clearScreen() {
 #ifdef _WIN32
     system("cls");
 #else
@@ -198,20 +198,20 @@ void CLIInterface::clearScreen() {
 #endif
 }
 
-void CLIInterface::displayHeader() {
+void CLI::displayHeader() {
     std::cout << "========================================\n";
     std::cout << "           ZERG CHESS\n";
     std::cout << "========================================\n\n";
 }
 
-void CLIInterface::displayPrompt(const GameState& pState) {
+void CLI::displayPrompt(const GameState& pState) {
     std::cout << (pState.mWhiteToMove ? "White" : "Black") << " to move.\n";
 }
 
-std::string CLIInterface::promptForFen() {
+std::string CLI::promptForFen() {
     displayHeader();
     
-    std::cout << "Enter starting FEN position (or press Enter for default):\n";
+    std::cout << "Enter starting FEN position:\n";
     std::cout << "Default: " << GameState::INITIAL_FEN << "\n";
     std::cout << "FEN format: <board> <active_color> <en_passant> <fullmove_number>\n";
     std::cout << "Example: ppppp/ppppp/ppppp/8/8/8/PPPPPP/RNBQK w - 1\n\n";
@@ -219,20 +219,19 @@ std::string CLIInterface::promptForFen() {
     
     std::string input;
     std::getline(std::cin, input);
-    
-    // If empty input, use default
+
     if (input.empty()) {
-        std::cout << "Using default starting position.\n\n";
-        return GameState::INITIAL_FEN;
+        std::cout << "No FEN provided.\n\n";
+        return promptForFen();
     }
     
     // Validate FEN
     if (isValidFen(input)) {
-        std::cout << "Valid FEN position loaded.\n\n";
+        std::cout << "Valid FEN.\n\n";
         return input;
     } else {
-        std::cout << "Invalid FEN format. Using default starting position.\n\n";
-        return GameState::INITIAL_FEN;
+        std::cout << "Invalid FEN.\n\n";
+        return promptForFen();
     }
 }
 
