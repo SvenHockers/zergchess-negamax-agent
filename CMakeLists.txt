@@ -23,7 +23,7 @@ set(SOURCES
     src/core/move.cpp
     src/core/game_state.cpp
     src/core/parser.cpp
-    src/core/cli_interface.cpp
+        src/core/cli.cpp
 )
 
 # Create executable

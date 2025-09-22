@@ -2,7 +2,7 @@
 // Created by Sven Hockers on 16/09/2025.
 //
 
-#include "cli_interface.h"
+#include "cli.h"
 #include "parser.h"
 #include "move.h"
 #include <iostream>
@@ -224,14 +224,6 @@ namespace ZergChess {
             std::cout << "No FEN provided.\n\n";
             return promptForFen();
         }
-
-        // Validate FEN
-        if (isValidFen(input)) {
-            std::cout << "Valid FEN.\n\n";
-            return input;
-        } else {
-            std::cout << "Invalid FEN.\n\n";
-            return promptForFen();
-        }
+        return input;
     }
 }
