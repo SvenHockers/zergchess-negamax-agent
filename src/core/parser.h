@@ -20,7 +20,7 @@ void initConsole();
 void parseFen(GameState& pState, std::string_view pFen);
 std::string createFen(const GameState& pState);
 	
-std::string board(const GameState& pState);
+std::string getBoardFromState(const GameState& pState);
 	
 bool isValidFen(std::string_view pFen);
 

@@ -51,7 +51,7 @@ std::string createFen(const GameState& pState) {
 	return pState.toFen();
 }
 
-std::string board(const GameState& pState) {
+std::string getBoardFromState(const GameState& pState) {
 	std::ostringstream board;
 	
 	for (int row = 7; row >= 0; --row) {

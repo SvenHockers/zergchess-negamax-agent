@@ -47,7 +47,7 @@ namespace ZergChess {
 
      // helper fn below
     void CLI::displayBoard(const GameState& pState) {
-        std::cout << board(pState) << "\n";
+        std::cout << getBoardFromState(pState) << "\n";
     }
 
     void CLI::displayGameStatus(const GameState& pState) {
