@@ -10,6 +10,7 @@
 #include "coordinate.h"
 
 namespace ZergChess {
+struct GameState;
 
 #ifndef ZERGCHESS_NEGAMAX_AGENT_MOVE_H
 #define ZERGCHESS_NEGAMAX_AGENT_MOVE_H
@@ -33,6 +34,7 @@ struct Move {
     static Move fromString(std::string_view pMoveStr);
     
     bool isValid() const;
+    bool isValid(const GameState& pState) const;
     static Move createEnPassant(Coordinate pFrom, Coordinate pTo, PawnType pPiece);
     static Move createPromotion(Coordinate pFrom, Coordinate pTo, PawnType pPiece, PawnType pPromotionPiece);
     

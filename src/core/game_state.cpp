@@ -102,36 +102,51 @@ GameState GameState::fromFen(std::string_view pFen) {
 }
 
 void GameState::applyMove(const Move& pMove) {
-    mMoveHistory.push_back(pMove);
-    
-    auto [fromRow, fromCol] = pMove.mFrom.toArrayIndex();
-    PawnType piece = mBoard[fromRow][fromCol];
-    
-    mBoard[fromRow][fromCol] = PawnType::EMPTY;
-    
-    if (pMove.mIsEnPassant) {
-        auto [toRow, toCol] = pMove.mTo.toArrayIndex();
-        mBoard[toRow - (mWhiteToMove ? 1 : -1)][toCol] = PawnType::EMPTY;
+    if (!pMove.isValid(*this)) {
+        throw std::invalid_argument("Invalid move");
     }
-    
+
+    auto [fromRow, fromCol] = pMove.mFrom.toArrayIndex();
     auto [toRow, toCol] = pMove.mTo.toArrayIndex();
-    mBoard[toRow][toCol] = piece;
-    
+
+    PawnType movingPiece = mBoard[fromRow][fromCol];
+    PawnType destPiece = mBoard[toRow][toCol];
+
+    // Determine captured piece for history (EP has empty destination)
+    PawnType capturedForHistory = pMove.mIsEnPassant ? PawnType::EMPTY : destPiece;
+
+    // Apply move to board
+    mBoard[fromRow][fromCol] = PawnType::EMPTY;
+    if (pMove.mIsEnPassant) {
+        // Remove the pawn that is captured en passant
+        int capRow = toRow - (mWhiteToMove ? 1 : -1);
+        // capRow was implied valid by isValid(state)
+        mBoard[capRow][toCol] = PawnType::EMPTY;
+    }
+    mBoard[toRow][toCol] = movingPiece;
+
     if (pMove.mIsPromotion) {
         mBoard[toRow][toCol] = pMove.mPromotionPiece;
     }
-    
+
+    // Prepare and record move with metadata for undo
+    Move appliedMove = pMove;
+    appliedMove.mPiece = movingPiece;
+    appliedMove.mCapturedPiece = capturedForHistory;
+    mMoveHistory.push_back(appliedMove);
+
+    // Update en passant target (only white double pawn push currently supported)
     mEnPassantTarget = std::nullopt;
-    if (piece == PawnType::WHITE_PAWN && pMove.mFrom.mRow == 2 && pMove.mTo.mRow == 4) {
+    if (movingPiece == PawnType::WHITE_PAWN && pMove.mFrom.mRow == 2 && pMove.mTo.mRow == 4) {
         mEnPassantTarget = Coordinate(3, pMove.mFrom.mCol);
     }
-    
+
     if (!mWhiteToMove) {
         mFullmoveNumber++;
     }
-    
+
     mWhiteToMove = !mWhiteToMove;
-    
+
     mStatus = checkWinConditions();
 }
 

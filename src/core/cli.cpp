@@ -146,7 +146,7 @@ namespace ZergChess {
                     pState.undoMove();
                     displayMoveResult("undo", true, "Move undone");
                 } else {
-                    displayMoveResult("undo", false, "No moves to undo");
+                    displayMoveResult("undo", false, "No moves in moveHistory");
                 }
                 break;
 

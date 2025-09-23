@@ -4,8 +4,10 @@
 
 #include "move.h"
 #include "base_types.h"
+#include "game_state.h"
 #include <stdexcept>
 #include <sstream>
+#include <cstdlib>
 
 namespace ZergChess {
 
@@ -71,7 +73,87 @@ Move Move::fromString(std::string_view pMove) {
 }
 
 bool Move::isValid() const {
-    return mFrom.isValid() && mTo.isValid() && mPiece != PawnType::EMPTY;
+    // Coordinates must be valid and different
+    if (!mFrom.isValid() || !mTo.isValid()) {
+        return false;
+    }
+    if (mFrom == mTo) {
+        return false;
+    }
+
+    // Flags must be consistent
+    if (mIsPromotion && mIsEnPassant) {
+        return false;
+    }
+
+    // Promotion must specify a target piece and end on a promotion rank
+    if (mIsPromotion) {
+        if (mPromotionPiece == PawnType::EMPTY) {
+            return false;
+        }
+        // Only allow promotion when moving to the farthest rank (either side)
+        if (!(mTo.mRow == Coordinate::MIN_ROW || mTo.mRow == Coordinate::MAX_ROW)) {
+            return false;
+        }
+    }
+
+    // If en passant is marked, at least ensure a diagonal move by one file
+    if (mIsEnPassant) {
+        auto [fromRow, fromCol] = mFrom.toArrayIndex();
+        auto [toRow, toCol] = mTo.toArrayIndex();
+        int dRow = toRow - fromRow;
+        int dCol = toCol - fromCol;
+        if (std::abs(dCol) != 1) {
+            return false;
+        }
+        if (std::abs(dRow) != 1) {
+            return false;
+        }
+    }
+
+    // Basic structural validity passed
+    return true;
+}
+
+bool Move::isValid(const GameState& pState) const {
+    // First, pass structural checks
+    if (!isValid()) {
+        return false;
+    }
+
+    auto [fromRow, fromCol] = mFrom.toArrayIndex();
+    auto [toRow, toCol] = mTo.toArrayIndex();
+    if (!pState.isValidPosition(fromRow, fromCol) || !pState.isValidPosition(toRow, toCol)) {
+        return false;
+    }
+
+    PawnType movingPiece = pState.getPiece(fromRow, fromCol);
+    if (movingPiece == PawnType::EMPTY) {
+        return false; // no piece to move
+    }
+
+    auto isWhitePiece = [](PawnType p){ return std::isupper(toChar(p)) != 0; };
+    bool pieceIsWhite = isWhitePiece(movingPiece);
+    if (pState.mWhiteToMove != pieceIsWhite) {
+        return false; // wrong side to move
+    }
+
+    PawnType destPiece = pState.getPiece(toRow, toCol);
+    if (destPiece != PawnType::EMPTY && (isWhitePiece(destPiece) == pieceIsWhite)) {
+        return false; // destination occupied by own piece
+    }
+
+    // En passant sanity: destination square must be empty, and there must be a target square aligned
+    if (mIsEnPassant) {
+        if (destPiece != PawnType::EMPTY) {
+            return false;
+        }
+        if (!pState.mEnPassantTarget.has_value() || !(mTo == *pState.mEnPassantTarget)) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 Move Move::createEnPassant(Coordinate pFrom, Coordinate pTo, PawnType pPiece) {
