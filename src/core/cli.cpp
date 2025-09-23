@@ -102,12 +102,12 @@ namespace ZergChess {
 
     void CLI::displayMoveResult(const std::string& pMove, bool pSuccess, const std::string& pMessage) {
         if (pSuccess) {
-            std::cout << "✓ " << pMove;
+            std::cout << pMove;
             if (!pMessage.empty()) {
                 std::cout << " - " << pMessage;
             }
         } else {
-            std::cout << "✗ " << pMove;
+            std::cout << pMove;
             if (!pMessage.empty()) {
                 std::cout << " - " << pMessage;
             }
@@ -164,9 +164,14 @@ namespace ZergChess {
 
             case Command::MOVE:
                 try {
-                    Move move = Move::fromString(pInput);
+                    std::string rawInput = pInput;
+                    Move move = Move::fromString(rawInput);
+                    if (!move.isValid(pState)) {
+                        displayMoveResult(rawInput, false, "Invalid move");
+                        break;
+                    }
                     pState.applyMove(move);
-                    displayMoveResult(pInput, true, "Move applied");
+                    displayMoveResult(rawInput, true, "Move applied");
                 } catch (const std::exception& /* e */) {
                     displayMoveResult(pInput, false, "Invalid move format");
                 }
