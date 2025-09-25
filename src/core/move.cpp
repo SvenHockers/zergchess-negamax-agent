@@ -40,14 +40,14 @@ std::string Move::toString() const {
 Move Move::fromString(std::string_view pMove) {
     std::string str(pMove);
     
-    size_t seperatorPosition = str.find('-');
-    if (seperatorPosition == std::string::npos) {
+    size_t separatorPosition = str.find('-');
+    if (separatorPosition == std::string::npos) {
         throw std::invalid_argument("Invalid move format: missing '-'");
     }
     
     // Parse from and to coordinates
-    std::string from = str.substr(0, seperatorPosition);
-    std::string to = str.substr(seperatorPosition + 1);
+    std::string from = str.substr(0, separatorPosition);
+    std::string to = str.substr(separatorPosition + 1);
     
     // Check for promotion
     bool isPromotion = false;
@@ -73,7 +73,6 @@ Move Move::fromString(std::string_view pMove) {
 }
 
 bool Move::isValid() const {
-    // Coordinates must be valid and different
     if (!mFrom.isValid() || !mTo.isValid()) {
         return false;
     }
@@ -81,23 +80,21 @@ bool Move::isValid() const {
         return false;
     }
 
-    // Flags must be consistent
     if (mIsPromotion && mIsEnPassant) {
         return false;
     }
 
-    // Promotion must specify a target piece and end on a promotion rank
+    // check in case of promotiosn that target piece is not null and we move to the highest/lowest row
     if (mIsPromotion) {
         if (mPromotionPiece == PawnType::EMPTY) {
             return false;
         }
-        // Only allow promotion when moving to the farthest rank (either side)
         if (!(mTo.mRow == Coordinate::MIN_ROW || mTo.mRow == Coordinate::MAX_ROW)) {
             return false;
         }
     }
 
-    // If en passant is marked, at least ensure a diagonal move by one file
+    // if en passant move ensure this is valid
     if (mIsEnPassant) {
         auto [fromRow, fromCol] = mFrom.toArrayIndex();
         auto [toRow, toCol] = mTo.toArrayIndex();
@@ -110,13 +107,53 @@ bool Move::isValid() const {
             return false;
         }
     }
-
-    // Basic structural validity passed
     return true;
 }
 
+bool Move::isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece) const {
+    auto [fromRowIndex, fromColIndex] = pFrom.toArrayIndex();
+    auto [toRowIndex, toColIndex] = pTo.toArrayIndex();
+    int deltaRow = toRowIndex - fromRowIndex;
+    int deltaCol = toColIndex - fromColIndex;
+
+    switch (pPiece) {
+        case PawnType::WHITE_PAWN:
+        case PawnType::BLACK_PAWN: {
+            int forward = (pPiece == PawnType::WHITE_PAWN) ? 1 : -1;
+            if (deltaCol == 0 && (deltaRow == forward || deltaRow == 2 * forward)) return true;
+            if (std::abs(deltaCol) == 1 && deltaRow == forward) return true;
+            return false;
+        }
+        case PawnType::WHITE_KNIGHT:
+        case PawnType::BLACK_KNIGHT: {
+            int ar = std::abs(deltaRow), ac = std::abs(deltaCol);
+            return (ar == 2 && ac == 1) || (ar == 1 && ac == 2);
+        }
+        case PawnType::WHITE_BISHOP:
+        case PawnType::BLACK_BISHOP: {
+            return std::abs(deltaRow) == std::abs(deltaCol) && deltaRow != 0; 
+        }
+        case PawnType::WHITE_ROOK:
+        case PawnType::BLACK_ROOK: {
+            return (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0);
+        }
+        case PawnType::WHITE_QUEEN:
+        case PawnType::BLACK_QUEEN: {
+            int ar = std::abs(deltaRow), ac = std::abs(deltaCol);
+            return (ar == ac && ar != 0) || (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0);
+        }
+        case PawnType::WHITE_KING:
+        case PawnType::BLACK_KING: {
+            return std::abs(deltaRow) <= 1 && std::abs(deltaCol) <= 1 && (deltaRow != 0 || deltaCol != 0);
+        }
+        case PawnType::EMPTY:
+        default:
+            return false;
+    }
+}
+
 bool Move::isValid(const GameState& pState) const {
-    // First, pass structural checks
+    // TODO: handle validation for sliding pieces (check path obstruction)
     if (!isValid()) {
         return false;
     }
@@ -129,23 +166,23 @@ bool Move::isValid(const GameState& pState) const {
 
     PawnType movingPiece = pState.getPiece(fromRow, fromCol);
     if (movingPiece == PawnType::EMPTY) {
-        return false; // no piece to move
+        return false;
     }
 
     auto isWhitePiece = [](PawnType p){ return std::isupper(toChar(p)) != 0; };
     bool pieceIsWhite = isWhitePiece(movingPiece);
     if (pState.mWhiteToMove != pieceIsWhite) {
-        return false; // wrong side to move
+        return false;
     }
 
-    PawnType destPiece = pState.getPiece(toRow, toCol);
-    if (destPiece != PawnType::EMPTY && (isWhitePiece(destPiece) == pieceIsWhite)) {
-        return false; // destination occupied by own piece
+    PawnType destinationPiece = pState.getPiece(toRow, toCol);
+    if (destinationPiece != PawnType::EMPTY && (isWhitePiece(destinationPiece) == pieceIsWhite)) {
+        return false;
     }
 
-    // En passant sanity: destination square must be empty, and there must be a target square aligned
+    // for passant the destination must be empty and there must be a target aligned
     if (mIsEnPassant) {
-        if (destPiece != PawnType::EMPTY) {
+        if (destinationPiece != PawnType::EMPTY) {
             return false;
         }
         if (!pState.mEnPassantTarget.has_value() || !(mTo == *pState.mEnPassantTarget)) {
@@ -153,6 +190,10 @@ bool Move::isValid(const GameState& pState) const {
         }
     }
 
+    // check if the piece can move like requested
+    if (!isPieceMoveValid(mFrom, mTo, movingPiece)) {
+        return false;
+    }
     return true;
 }
 
