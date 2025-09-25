@@ -173,7 +173,7 @@ namespace ZergChess {
                     pState.applyMove(move);
                     displayMoveResult(rawInput, true, "Move applied");
                 } catch (const std::exception& /* e */) {
-                    displayMoveResult(pInput, false, "Invalid move format");
+                    displayMoveResult(pInput, false, "Undefined error");
                 }
                 break;
 
