@@ -18,7 +18,6 @@ namespace Core {
 		public:
 			static void init(const std::string& pFen = "");
 			static void trainBot();
-			static void processCommand(const std::string& pCommand, GameState& pState);
 
 		private:
 			static PlayerSide sPlayerSide;
