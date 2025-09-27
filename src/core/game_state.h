@@ -14,7 +14,7 @@
 #include "coordinate.h"
 #include "move.h"
 
-namespace ZergChess {
+namespace Core {
 
 #ifndef ZERGCHESS_NEGAMAX_AGENT_GAMESTATE_H
 #define ZERGCHESS_NEGAMAX_AGENT_GAMESTATE_H

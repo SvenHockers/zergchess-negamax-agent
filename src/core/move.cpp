@@ -9,7 +9,7 @@
 #include <sstream>
 #include <cstdlib>
 
-namespace ZergChess {
+namespace Core {
 
 Move::Move() : mFrom(), mTo(), mPiece(PawnType::EMPTY), mCapturedPiece(PawnType::EMPTY),
                mIsEnPassant(false), mIsPromotion(false), mPromotionPiece(PawnType::EMPTY) {}

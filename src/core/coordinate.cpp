@@ -7,7 +7,7 @@
 #include <sstream>
 #include <cctype>
 
-namespace ZergChess {
+namespace Core {
 
 Coordinate::Coordinate(const std::string& pCoordStr) {
     *this = fromString(pCoordStr);

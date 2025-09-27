@@ -10,7 +10,7 @@
 #include <sstream>
 #include <cctype>
 
-namespace ZergChess {
+namespace Core {
 
 GameState::GameState() 
     : mWhiteToMove(true), mEnPassantTarget(std::nullopt), 

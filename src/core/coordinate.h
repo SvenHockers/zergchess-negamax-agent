@@ -8,7 +8,7 @@
 #include <string_view>
 #include <array>
 
-namespace ZergChess {
+namespace Core {
 
 #ifndef ZERGCHESS_NEGAMAX_AGENT_COORDINATE_H
 #define ZERGCHESS_NEGAMAX_AGENT_COORDINATE_H

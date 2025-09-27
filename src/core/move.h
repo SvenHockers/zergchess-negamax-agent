@@ -9,7 +9,7 @@
 #include "base_types.h"
 #include "coordinate.h"
 
-namespace ZergChess {
+namespace Core {
 struct GameState;
 
 #ifndef ZERGCHESS_NEGAMAX_AGENT_MOVE_H

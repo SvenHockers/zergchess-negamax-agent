@@ -4,7 +4,7 @@
 
 #include "core/base_types.h"
 
-namespace ZergChess {
+namespace Core {
 	bool isEmpty(PawnType pType) {
 		return pType == PawnType::EMPTY;
 	}

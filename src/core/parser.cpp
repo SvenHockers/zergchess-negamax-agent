@@ -13,7 +13,7 @@
 #include <windows.h>
 #endif
 
-namespace ZergChess {
+namespace Core {
 
 void initConsole() {
 	#ifdef _WIN32
