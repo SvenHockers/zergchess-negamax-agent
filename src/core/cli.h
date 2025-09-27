@@ -6,9 +6,9 @@
 
 #include <string>
 #include "game_state.h"
+#include "player_side.h"
 
-namespace ZergChess {
-
+namespace Core {
 enum class Command {
     MOVE,
     HELP,
@@ -20,27 +20,22 @@ enum class Command {
 };
 
 class CLI {
-public:
-    static void runGame(const std::string& pFen = "");
-    static std::string promptForFen();
-    
-    static void displayBoard(const GameState& pState);
-    static void displayGameStatus(const GameState& pState);
-    static void displayGameOver(const GameState& pState);
-    static void displayHelp();
-    static void displayMoveResult(const std::string& pMove, bool pSuccess, const std::string& pMessage = "");
-    
-    static void displayFen(const GameState& pState);
-    
-    static std::string getUserInput();
-    static void processCommand(const std::string& pInput, GameState& pState);
-    
-private:
-    static void clearScreen();
-    static void displayHeader();
-    static void displayPrompt(const GameState& pState);
-    static Command parseCommand(const std::string& pInput);
-    static void handleCommand(Command pCmd, const std::string& pInput, GameState& pState);
-};
+    public:
+        static std::string promptForFen();
+        static PlayerSide promptForSide();
 
+        static Command routeCmd(const std::string& pInput);
+
+        static void showHeader();
+        static void clearScreen();
+        static void showPrompt(const GameState& pState);
+        static void showBoard(const GameState& pState);
+        static void showGameStatus(const GameState& pState);
+        static void showGameOver(const GameState& pState);
+        static void showHelp();
+        static void showMoveResult(const std::string& pMove, bool pSuccess, const std::string& pMessage = "");
+        static void showFen(const GameState& pState);
+
+        static std::string getUserInput();
+    };
 }

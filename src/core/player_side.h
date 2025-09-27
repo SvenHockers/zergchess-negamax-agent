@@ -4,13 +4,13 @@
 
 #pragma once
 
-namespace ZergChess {
+namespace Core {
 
 enum class PlayerSide {
-    HUMAN_WHITE_AI_BLACK,
-    HUMAN_BLACK_AI_WHITE,
+    HUMAN_WHITE_BOT_BLACK,
+    HUMAN_BLACK_BOT_WHITE,
     BOTH_HUMAN,
-    BOTH_AI
+    BOTH_BOT
 };
 }
 

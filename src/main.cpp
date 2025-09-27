@@ -4,13 +4,14 @@
 
 #include "core/cli.h"
 #include "core/parser.h"
+#include "game.h"
 #include <iostream>
 
 int main() {
-    ZergChess::initConsole();
+    Core::initConsole();
     try {
-        std::string initFen = ZergChess::CLI::promptForFen();
-        ZergChess::CLI::runGame(initFen);
+        std::string initFen = Core::CLI::promptForFen();
+        Core::Game::init(initFen);
     } catch (const std::exception& pE) {
         std::cerr << "Error: " << pE.what() << std::endl;
         return 1;

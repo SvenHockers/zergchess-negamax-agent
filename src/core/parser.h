@@ -8,7 +8,7 @@
 #include <map>
 #include "base_types.h"
 
-namespace ZergChess {
+namespace Core {
 	#ifndef ZERGCHESS_NEGAMAX_AGENT_PARSER_H
 	#define ZERGCHESS_NEGAMAX_AGENT_PARSER_H
 
