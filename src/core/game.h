@@ -24,7 +24,7 @@ namespace Core {
 
 			static bool isPlayerMove(PlayerSide pSide, const GameState& pState);
 			static void executeCmd(Command pCmd, const std::string& pInput, GameState& pState);
-			static Core::Move getBotMove(GameState& pState);
+			static Move getBotMove(GameState& pState);
 	};
 }
 
