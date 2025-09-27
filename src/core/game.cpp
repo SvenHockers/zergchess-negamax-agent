@@ -41,6 +41,11 @@ namespace Core {
 		if (state.mStatus == GameStatus::NOT_DONE) { CLI::showGameOver(state); }
 	}
 
+	void Game::trainBot() {
+		// TODO: setup training logic for making of TT tables, etc.
+		break;
+	}
+
 	bool Game::isPlayerMove(PlayerSide pSide, const GameState& pState) {
 		switch (pSide) {
 			case PlayerSide::HUMAN_WHITE_BOT_BLACK: return pState.mWhiteToMove;

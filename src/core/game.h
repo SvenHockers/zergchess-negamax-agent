@@ -17,6 +17,7 @@ namespace Core {
 	class Game {
 		public:
 			static void init(const std::string& pFen = "");
+			static void trainBot();
 			static void processCommand(const std::string& pCommand, GameState& pState);
 
 		private:
@@ -25,7 +26,6 @@ namespace Core {
 			static bool isPlayerMove(PlayerSide pSide, const GameState& pState);
 			static void executeCmd(Command pCmd, const std::string& pInput, GameState& pState);
 			static Core::Move getBotMove(GameState& pState);
-			static Core::Move trainBot(GameState& pState);
 	};
 }
 

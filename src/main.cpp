@@ -11,7 +11,8 @@ int main() {
     Core::initConsole();
     try {
         std::string initFen = Core::CLI::promptForFen();
-        Core::Game::init(initFen);
+        if (initFen == "train") { Core::Game::trainBot(); }
+        else { Core::Game::init(initFen); }
     } catch (const std::exception& pE) {
         std::cerr << "Error: " << pE.what() << std::endl;
         return 1;
