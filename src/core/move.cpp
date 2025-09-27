@@ -124,76 +124,47 @@ bool Move::isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece) c
             if (std::abs(deltaCol) == 1 && deltaRow == forward) return true;
             return false;
         }
-        case PawnType::WHITE_KNIGHT:
-        case PawnType::BLACK_KNIGHT: {
+        case PawnType::WHITE_KNIGHT: {
             int ar = std::abs(deltaRow), ac = std::abs(deltaCol);
             return (ar == 2 && ac == 1) || (ar == 1 && ac == 2);
         }
-        case PawnType::WHITE_BISHOP:
-        case PawnType::BLACK_BISHOP: {
-            return std::abs(deltaRow) == std::abs(deltaCol) && deltaRow != 0; 
-        }
-        case PawnType::WHITE_ROOK:
-        case PawnType::BLACK_ROOK: {
-            return (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0);
-        }
-        case PawnType::WHITE_QUEEN:
-        case PawnType::BLACK_QUEEN: {
+        case PawnType::WHITE_BISHOP: { return std::abs(deltaRow) == std::abs(deltaCol) && deltaRow != 0; }
+        case PawnType::WHITE_ROOK: { return (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0); }
+        case PawnType::WHITE_QUEEN: {
             int ar = std::abs(deltaRow), ac = std::abs(deltaCol);
             return (ar == ac && ar != 0) || (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0);
         }
-        case PawnType::WHITE_KING:
-        case PawnType::BLACK_KING: {
-            return std::abs(deltaRow) <= 1 && std::abs(deltaCol) <= 1 && (deltaRow != 0 || deltaCol != 0);
-        }
-        case PawnType::EMPTY:
-        default:
-            return false;
+        case PawnType::WHITE_KING: { return std::abs(deltaRow) <= 1 && std::abs(deltaCol) <= 1 && (deltaRow != 0 || deltaCol != 0); }
+        default: return false;
     }
 }
 
 bool Move::isValid(const GameState& pState) const {
     // TODO: handle validation for sliding pieces (check path obstruction)
-    if (!isValid()) {
-        return false;
-    }
+    if (!isValid()) { return false; }
 
     auto [fromRow, fromCol] = mFrom.toArrayIndex();
     auto [toRow, toCol] = mTo.toArrayIndex();
-    if (!pState.isValidPosition(fromRow, fromCol) || !pState.isValidPosition(toRow, toCol)) {
-        return false;
-    }
+    if (!pState.isValidPosition(fromRow, fromCol) || !pState.isValidPosition(toRow, toCol)) { return false; }
 
     PawnType movingPiece = pState.getPiece(fromRow, fromCol);
-    if (movingPiece == PawnType::EMPTY) {
-        return false;
-    }
+    if (movingPiece == PawnType::EMPTY) { return false; }
 
     auto isWhitePiece = [](PawnType p){ return std::isupper(toChar(p)) != 0; };
     bool pieceIsWhite = isWhitePiece(movingPiece);
-    if (pState.mWhiteToMove != pieceIsWhite) {
-        return false;
-    }
+    if (pState.mWhiteToMove != pieceIsWhite) { return false; }
 
     PawnType destinationPiece = pState.getPiece(toRow, toCol);
-    if (destinationPiece != PawnType::EMPTY && (isWhitePiece(destinationPiece) == pieceIsWhite)) {
-        return false;
-    }
+    if (destinationPiece != PawnType::EMPTY && (isWhitePiece(destinationPiece) == pieceIsWhite)) { return false; }
 
     // for passant the destination must be empty and there must be a target aligned
     if (mIsEnPassant) {
-        if (destinationPiece != PawnType::EMPTY) {
-            return false;
-        }
-        if (!pState.mEnPassantTarget.has_value() || !(mTo == *pState.mEnPassantTarget)) {
-            return false;
-        }
+        if (destinationPiece != PawnType::EMPTY) { return false; }
+        if (!pState.mEnPassantTarget.has_value() || !(mTo == *pState.mEnPassantTarget)) { return false; }
     }
 
     // check if the piece can move like requested
-    if (!isPieceMoveValid(mFrom, mTo, movingPiece)) {
-        return false;
-    }
+    if (!isPieceMoveValid(mFrom, mTo, movingPiece)) { return false; }
     return true;
 }
 
