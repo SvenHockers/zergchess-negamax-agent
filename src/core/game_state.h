@@ -28,7 +28,10 @@ enum class GameStatus {
 };
 
 struct GameState {
-    std::array<std::array<PawnType, 5>, 8> mBoard;
+    static constexpr int BOARD_ROWS = 8;
+    static constexpr int BOARD_COLS = 5;
+    static constexpr int NUM_SQUARES = BOARD_ROWS * BOARD_COLS;
+    std::array<std::array<PawnType, BOARD_COLS>, BOARD_ROWS> mBoard;
     
     bool mWhiteToMove;                          
     std::optional<Coordinate> mEnPassantTarget;  

@@ -209,9 +209,7 @@ GameStatus GameState::checkWinConditions() const {
     for (int row = 0; row < 8; ++row) {
         for (int col = 0; col < 5; ++col) {
             PawnType piece = mBoard[row][col];
-            if (piece == PawnType::BLACK_PAWN || piece == PawnType::BLACK_KING ||
-                piece == PawnType::BLACK_ROOK || piece == PawnType::BLACK_BISHOP ||
-                piece == PawnType::BLACK_KNIGHT || piece == PawnType::BLACK_QUEEN) {
+            if (piece == PawnType::BLACK_PAWN) {
                 blackPiecesExist = true;
                 break;
             }
