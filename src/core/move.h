@@ -35,7 +35,7 @@ struct Move {
     
     bool isValid() const;
     bool isValid(const GameState& pState) const;
-    bool isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece) const;
+    bool isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece, const GameState& pState) const;
     static Move createEnPassant(Coordinate pFrom, Coordinate pTo, PawnType pPiece);
     static Move createPromotion(Coordinate pFrom, Coordinate pTo, PawnType pPiece, PawnType pPromotionPiece);
     
