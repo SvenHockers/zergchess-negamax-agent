@@ -33,6 +33,17 @@ struct GameState {
     static constexpr int NUM_SQUARES = BOARD_ROWS * BOARD_COLS;
     std::array<std::array<PawnType, BOARD_COLS>, BOARD_ROWS> mBoard;
     
+    BitBoard mBBWhitePawns { 0 };
+    BitBoard mBBWhiteKnights { 0 };
+    BitBoard mBBWhiteBishops { 0 };
+    BitBoard mBBWhiteRooks { 0 };
+    BitBoard mBBWhiteQueens { 0 };
+    BitBoard mBBWhiteKing { 0 };
+    BitBoard mBBBlackPawns { 0 };
+    BitBoard mBBWhiteAll { 0 };
+    BitBoard mBBBlackAll { 0 };
+    BitBoard mBBOccupied { 0 };
+    
     bool mWhiteToMove;                          
     std::optional<Coordinate> mEnPassantTarget;  
     int mFullmoveNumber;         
@@ -50,6 +61,7 @@ struct GameState {
     
     void applyMove(const Move& pMove);
     void undoMove();
+    void recomputeBitboards();
     bool isValidPosition(int pRow, int pCol) const;
     PawnType getPiece(int pRow, int pCol) const;
     void setPiece(int pRow, int pCol, PawnType pPiece);
