@@ -5,7 +5,6 @@
 #include "cli.h"
 #include "parser.h"
 #include "move.h"
-#include "bot/bot.h"
 #include <iostream>
 #include <iomanip>
 #include <sstream>
