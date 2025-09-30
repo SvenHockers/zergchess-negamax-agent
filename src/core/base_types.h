@@ -12,7 +12,7 @@ namespace Core {
 	#define ZERGCHESS_NEGAMAX_AGENT_BASETYPES_H
 	#endif //ZERGCHESS_NEGAMAX_AGENT_BASETYPES_H
 
-	// some basic type alias
+	// type alias for bitboard ans square representation
 	using BitBoard = std::uint64_t;
 	using Square = std::int8_t;
 

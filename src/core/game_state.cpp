@@ -18,12 +18,12 @@ GameState::GameState()
     for (auto& row : mBoard) {
         row.fill(PawnType::EMPTY);
     }
+    recomputeBitboards();
 }
 
 std::string GameState::toFen() const {
     std::ostringstream fen;
-    
-    // Board representation
+
     for (int row = 7; row >= 0; --row) {
         int emptyCount = 0;
         for (int col = 0; col < 5; ++col) {
@@ -96,6 +96,7 @@ GameState GameState::fromFen(std::string_view pFen) {
 
     parsedState.mFullmoveNumber = std::stoi(moveCounter);
 
+    parsedState.recomputeBitboards();
     parsedState.mStatus = parsedState.checkWinConditions();
 
     return parsedState;
@@ -147,6 +148,7 @@ void GameState::applyMove(const Move& pMove) {
 
     mWhiteToMove = !mWhiteToMove;
 
+    recomputeBitboards();
     mStatus = checkWinConditions();
 }
 
@@ -184,6 +186,7 @@ void GameState::undoMove() {
     
     // Reset status
     mStatus = GameStatus::NOT_DONE;
+    recomputeBitboards();
 }
 
 bool GameState::isValidPosition(int row, int col) const {
@@ -273,6 +276,37 @@ bool GameState::hasLegalMoves() const {
 
 std::string GameState::toString() const {
     return toFen();
+}
+void GameState::recomputeBitboards() {
+    mBBWhitePawns = 0;
+    mBBWhiteKnights = 0;
+    mBBWhiteBishops = 0;
+    mBBWhiteRooks = 0;
+    mBBWhiteQueens = 0;
+    mBBWhiteKing = 0;
+    mBBBlackPawns = 0;
+
+    for (int row = 0; row < BOARD_ROWS; ++row) {
+        for (int col = 0; col < BOARD_COLS; ++col) {
+            PawnType p = mBoard[row][col];
+            if (p == PawnType::EMPTY) { continue; }
+            int square = row * BOARD_COLS + col;
+            BitBoard b = BitBoard(1) << square;
+            switch (p) {
+                case PawnType::WHITE_PAWN: mBBWhitePawns |= b; break;
+                case PawnType::WHITE_KNIGHT: mBBWhiteKnights |= b; break;
+                case PawnType::WHITE_BISHOP: mBBWhiteBishops |= b; break;
+                case PawnType::WHITE_ROOK: mBBWhiteRooks |= b; break;
+                case PawnType::WHITE_QUEEN: mBBWhiteQueens |= b; break;
+                case PawnType::WHITE_KING: mBBWhiteKing |= b; break;
+                case PawnType::BLACK_PAWN: mBBBlackPawns |= b; break;
+                default: break;
+            }
+        }
+    }
+    mBBWhiteAll = mBBWhitePawns | mBBWhiteKnights | mBBWhiteBishops | mBBWhiteRooks | mBBWhiteQueens | mBBWhiteKing;
+    mBBBlackAll = mBBBlackPawns;
+    mBBOccupied = mBBWhiteAll | mBBBlackAll;
 }
 
 }

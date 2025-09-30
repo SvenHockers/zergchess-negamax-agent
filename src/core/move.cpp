@@ -110,7 +110,7 @@ bool Move::isValid() const {
     return true;
 }
 
-bool Move::isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece) const {
+bool Move::isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece, const GameState& pState) const {
     auto [fromRowIndex, fromColIndex] = pFrom.toArrayIndex();
     auto [toRowIndex, toColIndex] = pTo.toArrayIndex();
     int deltaRow = toRowIndex - fromRowIndex;
@@ -128,11 +128,47 @@ bool Move::isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece) c
             int ar = std::abs(deltaRow), ac = std::abs(deltaCol);
             return (ar == 2 && ac == 1) || (ar == 1 && ac == 2);
         }
-        case PawnType::WHITE_BISHOP: { return std::abs(deltaRow) == std::abs(deltaCol) && deltaRow != 0; }
-        case PawnType::WHITE_ROOK: { return (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0); }
+        case PawnType::WHITE_BISHOP: {
+            if (!(std::abs(deltaRow) == std::abs(deltaCol) && deltaRow != 0)) return false;
+            int stepRow = (deltaRow > 0) ? 1 : -1;
+            int stepCol = (deltaCol > 0) ? 1 : -1;
+            int r = fromRowIndex + stepRow;
+            int c = fromColIndex + stepCol;
+            while (r != toRowIndex || c != toColIndex) {
+                if (pState.getPiece(r, c) != PawnType::EMPTY) { return false; }
+                r += stepRow;
+                c += stepCol;
+            }
+            return true;
+        }
+        case PawnType::WHITE_ROOK: {
+            if (!((deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0))) return false;
+            int stepRow = (deltaRow == 0) ? 0 : (deltaRow > 0 ? 1 : -1);
+            int stepCol = (deltaCol == 0) ? 0 : (deltaCol > 0 ? 1 : -1);
+            int r = fromRowIndex + stepRow;
+            int c = fromColIndex + stepCol;
+            while (r != toRowIndex || c != toColIndex) {
+                if (pState.getPiece(r, c) != PawnType::EMPTY) { return false; }
+                r += stepRow;
+                c += stepCol;
+            }
+            return true;
+        }
         case PawnType::WHITE_QUEEN: {
             int ar = std::abs(deltaRow), ac = std::abs(deltaCol);
-            return (ar == ac && ar != 0) || (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0);
+            bool isDiag = (ar == ac && ar != 0);
+            bool isOrth = (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0);
+            if (!(isDiag || isOrth)) return false;
+            int stepRow = (deltaRow == 0) ? 0 : (deltaRow > 0 ? 1 : -1);
+            int stepCol = (deltaCol == 0) ? 0 : (deltaCol > 0 ? 1 : -1);
+            int r = fromRowIndex + stepRow;
+            int c = fromColIndex + stepCol;
+            while (r != toRowIndex || c != toColIndex) {
+                if (pState.getPiece(r, c) != PawnType::EMPTY) { return false; }
+                r += stepRow;
+                c += stepCol;
+            }
+            return true;
         }
         case PawnType::WHITE_KING: { return std::abs(deltaRow) <= 1 && std::abs(deltaCol) <= 1 && (deltaRow != 0 || deltaCol != 0); }
         default: return false;
@@ -140,7 +176,6 @@ bool Move::isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece) c
 }
 
 bool Move::isValid(const GameState& pState) const {
-    // TODO: handle validation for sliding pieces (check path obstruction)
     if (!isValid()) { return false; }
 
     auto [fromRow, fromCol] = mFrom.toArrayIndex();
@@ -163,8 +198,8 @@ bool Move::isValid(const GameState& pState) const {
         if (!pState.mEnPassantTarget.has_value() || !(mTo == *pState.mEnPassantTarget)) { return false; }
     }
 
-    // check if the piece can move like requested
-    if (!isPieceMoveValid(mFrom, mTo, movingPiece)) { return false; }
+    // check if the piece can move like requested, including path obstruction for sliders
+    if (!isPieceMoveValid(mFrom, mTo, movingPiece, pState)) { return false; }
     return true;
 }
 
