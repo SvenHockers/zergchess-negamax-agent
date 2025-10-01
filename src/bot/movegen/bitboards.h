@@ -29,10 +29,16 @@ inline int getCol(int pSquareIndex) { return pSquareIndex % Core::GameState::BOA
 // Bit operations
 // Pops and returns index of least-significant set bit from pBitboard
 inline int popLsbIndex(BitBoard &pBitboard) {
-    BitBoard lsb = pBitboard & -pBitboard;
-    int idx = (int)__builtin_ctzll(lsb);
+    BitBoard lsb = pBitboard & (~pBitboard + 1);
+#ifdef _MSC_VER
+    unsigned long idx;
+    _BitScanForward64(&idx, lsb);
+    int result = (int)idx;
+#else
+    int result = (int)__builtin_ctzll(lsb);
+#endif
     pBitboard ^= lsb;
-    return idx;
+    return result;
 }
 
 struct Bitboards {

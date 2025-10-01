@@ -49,7 +49,6 @@ namespace MoveGen {
 
         BitBoard own = pState.mWhiteToMove ? bb.whiteAll : bb.blackAll;
         BitBoard opp = pState.mWhiteToMove ? bb.blackAll : bb.whiteAll;
-        BitBoard empty = ~bb.occupied;
 
         // Generate Pawn moves
         if (pState.mWhiteToMove) {
@@ -120,7 +119,7 @@ namespace MoveGen {
         }
 
         // Generate Queen moves
-        if (pState.mWhiteToMove) {
+        if ( .mWhiteToMove) {
             BitBoard q = bb.whiteQueens; while (q) { int from = popLsbIndex(q); BitBoard moves = (rookAttacksFrom(from, bb.occupied) | bishopAttacksFrom(from, bb.occupied)) & ~own; BitBoard t = moves; while (t) { int to = popLsbIndex(t); emitMove(from, to, PawnType::WHITE_QUEEN); } }
         }
 

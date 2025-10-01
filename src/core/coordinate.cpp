@@ -38,7 +38,7 @@ Coordinate Coordinate::fromString(std::string_view pCoordStr) {
         throw std::invalid_argument("Invalid coordinate format");
     }
     
-    char mCol = std::toupper(pCoordStr[0]);
+    char mCol = static_cast<char>(std::toupper(pCoordStr[0]));
     int mRow = pCoordStr[1] - '0';
     
     if (!isValidCol(mCol) || !isValidRow(mRow)) {
@@ -73,7 +73,7 @@ char indexToCol(int index) {
     if (index < 0 || index >= 5) {
         throw std::invalid_argument("Invalid column index");
     }
-    return 'A' + index;
+    return static_cast<char>('A' + index);
 }
 
 int rowToIndex(int mRow) {

@@ -90,7 +90,7 @@ namespace Core {
         std::getline(std::cin, input);
 
         // Convert to lowercase for command processing
-        std::transform(input.begin(), input.end(), input.begin(), ::tolower);
+        std::transform(input.begin(), input.end(), input.begin(), [](char c) { return static_cast<char>(std::tolower(c)); });
 
         return input;
     }
@@ -162,6 +162,9 @@ namespace Core {
             if (c == '2') return PlayerSide::HUMAN_BLACK_BOT_WHITE;
             if (c == '3') return PlayerSide::BOTH_HUMAN;
             if (c == '4') return PlayerSide::BOTH_BOT;
+            // Invalid input, ask again
+            std::cout << "Invalid selection. Please choose 1-4.\n";
+            return promptForSide();
         }
         else {
             std::cout << "No (valid) input provided.\n";
