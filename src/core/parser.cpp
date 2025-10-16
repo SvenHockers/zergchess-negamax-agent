@@ -3,8 +3,8 @@
 //
 
 #include "parser.h"
-#include "base_types.h"
-#include "game_state.h"
+#include "baseTypes.h"
+#include "gameState.h"
 #include <sstream>
 #include <iomanip>
 #include <iostream>
@@ -39,8 +39,7 @@ static std::map<PawnType, std::string> pieceIcons = {
 	{PawnType::WHITE_ROOK, "\u2656"},
 	{PawnType::WHITE_BISHOP, "\u2657"},
 	{PawnType::WHITE_KNIGHT, "\u2658"},
-	{PawnType::WHITE_KING, "\u2654"},
-	{PawnType::WHITE_QUEEN, "\u2655"}
+	{PawnType::WHITE_KING, "\u2654"}
 };
 
 void parseFen(GameState& pState, std::string_view pFen) {

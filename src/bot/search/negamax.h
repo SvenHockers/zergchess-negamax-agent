@@ -5,7 +5,7 @@
 
 #ifndef ZERGCHESS_NEGAMAX_H
 #define ZERGCHESS_NEGAMAX_H
-#include "core/game_state.h"
+#include "core/gameState.h"
 #include "bot/tables/transposition_table.h"
 #include "bot/evaluation/eval.h"
 

@@ -7,8 +7,8 @@
 #include <string>
 
 #include "cli.h"
-#include "game_state.h"
-#include "player_side.h"
+#include "gameState.h"
+#include "playerSide.h"
 
 #ifndef ZERGCHESS_GAME_H
 #define ZERGCHESS_GAME_H

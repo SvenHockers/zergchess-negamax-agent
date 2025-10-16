@@ -2,7 +2,7 @@
 // Created by Sven Hockers on 28/09/2025.
 //
 
-#include "core/game_state.h"
+#include "core/gameState.h"
 #include "bot/evaluation/eval.h"
 #include "bot/tables/hashing/zobrist.h"
 #include "bot/tables/transposition_table.h"
@@ -21,7 +21,7 @@ namespace Search {
 		bool entryExists = pTT.retrieve(hash, storedDepth, storedScore, storedFlag, storedMove);
 
 		if (entryExists && storedDepth >= pDepth) {
-			if (storedFlag == Tables::Bound::VALID) return storedScore;
+			if (storedFlag == Tables::Bound::EXACT) return storedScore;
 			if (storedFlag == Tables::Bound::LOWER) { if (storedScore > pAlpha) pAlpha = storedScore; }
 			if (storedFlag == Tables::Bound::UPPER) { if (storedScore < pBeta) pBeta = storedScore; }
 			if (pAlpha >= pBeta) return storedScore;
@@ -30,7 +30,7 @@ namespace Search {
 		if (pDepth == 0) { return pEvaluationFunction(pState); }
 
         std::vector<Move> moves;
-        MoveGen::generateAllPseudoLegalMoves(pState, moves);
+        MoveGen::generateMoves(pState, moves);
 		if (moves.empty()) { return pEvaluationFunction(pState); }
 
 		Move ttBestMove = entryExists ? storedMove : Move();
@@ -53,7 +53,7 @@ namespace Search {
 			if (pAlpha >= pBeta) break;
 		}
 
-		Tables::Bound flag = Tables::Bound::VALID;
+		Tables::Bound flag = Tables::Bound::EXACT;
 		if (bestScore <= pAlpha) flag = Tables::Bound::UPPER;
 		if (bestScore >= pBeta) flag = Tables::Bound::LOWER;
 		if (!moves.empty()) { pTT.store(hash, pDepth, bestScore, flag, bestMoveLocal); }

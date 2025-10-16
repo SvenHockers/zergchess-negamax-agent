@@ -1,5 +1,5 @@
 //
-// Created by Sven Hockers on 29/09/2025.
+// Created by Sven Hockers on 30/09/2025.
 //
 
 #include "bot/movegen/bitboards.h"
@@ -12,7 +12,7 @@ BitBoard KNIGHT_ATTACKS[40] = {};
 BitBoard WHITE_PAWN_ATTACKS[40] = {};
 BitBoard BLACK_PAWN_ATTACKS[40] = {};
 
-static inline bool isValidBBCoordinate(int pRow, int pCol) { return pRow >= 0 && pRow < Core::GameState::BOARD_ROWS && pCol >= 0 && pCol < Core::GameState::BOARD_COLS; }
+static inline bool isValidBBCoordinate(int pRow, int pCol) { return pRow >= 0 && pRow < GameState::BOARD_ROWS && pCol >= 0 && pCol < GameState::BOARD_COLS; }
 
 void initAttackMasks() {
     for (int row = 0; row < Core::GameState::BOARD_ROWS; ++row) {
@@ -21,13 +21,13 @@ void initAttackMasks() {
 
             // King: all adjacent squares (8 directions)
             BitBoard kingAttacks = 0;
-            for (int dr = -1; dr <= 1; ++dr) {
-                for (int dc = -1; dc <= 1; ++dc) {
-                    if (dr == 0 && dc == 0) { continue; }
-                    int nr = row + dr;
-                    int nc = col + dc;
-                    if (isValidBBCoordinate(nr, nc)) {
-                        kingAttacks |= bbOf(getSquareIndex(nr, nc));
+            for (int deltaRow = -1; deltaRow <= 1; ++deltaRow) {
+                for (int deltaCol = -1; deltaCol <= 1; ++deltaCol) {
+                    if (deltaRow == 0 && deltaCol == 0) { continue; }
+                    int newRow = row + deltaRow;
+                    int newCol = col + deltaCol;
+                    if (isValidBBCoordinate(newRow, newCol)) {
+                        kingAttacks |= bbOf(getSquareIndex(newRow, newCol));
                     }
                 }
             }
@@ -35,13 +35,13 @@ void initAttackMasks() {
 
             // Knight: L-shaped jumps
             BitBoard knightAttacks = 0;
-            const int kdr[8] = { 2, 2, 1, 1, -1, -1, -2, -2 };
-            const int kdc[8] = { 1, -1, 2, -2, 2, -2, 1, -1 };
-            for (int i = 0; i < 8; ++i) {
-                int nr = row + kdr[i];
-                int nc = col + kdc[i];
-                if (isValidBBCoordinate(nr, nc)) {
-                    knightAttacks |= bbOf(getSquareIndex(nr, nc));
+            const int knightDeltaRows[8] = { 2, 2, 1, 1, -1, -1, -2, -2 };
+            const int knightDeltaCols[8] = { 1, -1, 2, -2, 2, -2, 1, -1 };
+            for (int deltaIndex = 0; deltaIndex < 8; ++deltaIndex) {
+                int newRow = row + knightDeltaRows[deltaIndex];
+                int newCol = col + knightDeltaCols[deltaIndex];
+                if (isValidBBCoordinate(newRow, newCol)) {
+                    knightAttacks |= bbOf(getSquareIndex(newRow, newCol));
                 }
             }
             KNIGHT_ATTACKS[sq] = knightAttacks;
@@ -50,13 +50,13 @@ void initAttackMasks() {
             BitBoard wpa = 0;
             BitBoard bpa = 0;
             // White moves toward increasing row indices
-            int wr1 = row + 1, wcL = col - 1, wcR = col + 1;
-            if (isValidBBCoordinate(wr1, wcL)) { wpa |= bbOf(getSquareIndex(wr1, wcL)); }
-            if (isValidBBCoordinate(wr1, wcR)) { wpa |= bbOf(getSquareIndex(wr1, wcR)); }
+            int whiteRowForwardOne = row + 1, whiteColLeft = col - 1, whiteColRight = col + 1;
+            if (isValidBBCoordinate(whiteRowForwardOne, whiteColLeft)) { wpa |= bbOf(getSquareIndex(whiteRowForwardOne, whiteColLeft)); }
+            if (isValidBBCoordinate(whiteRowForwardOne, whiteColRight)) { wpa |= bbOf(getSquareIndex(whiteRowForwardOne, whiteColRight)); }
             // Black moves toward decreasing row indices
-            int br1 = row - 1, bcL = col - 1, bcR = col + 1;
-            if (isValidBBCoordinate(br1, bcL)) { bpa |= bbOf(getSquareIndex(br1, bcL)); }
-            if (isValidBBCoordinate(br1, bcR)) { bpa |= bbOf(getSquareIndex(br1, bcR)); }
+            int blackRowForwardOne = row - 1, blackColLeft = col - 1, blackColRight = col + 1;
+            if (isValidBBCoordinate(blackRowForwardOne, blackColLeft)) { bpa |= bbOf(getSquareIndex(blackRowForwardOne, blackColLeft)); }
+            if (isValidBBCoordinate(blackRowForwardOne, blackColRight)) { bpa |= bbOf(getSquareIndex(blackRowForwardOne, blackColRight)); }
 
             WHITE_PAWN_ATTACKS[sq] = wpa;
             BLACK_PAWN_ATTACKS[sq] = bpa;
@@ -64,38 +64,32 @@ void initAttackMasks() {
     }
 }
 
-Bitboards getBitBoardFromState(const Core::GameState& pState) {
+Bitboards getBitBoardFromState(const GameState& pState) {
     Bitboards bb;
-    for (int row = 0; row < Core::GameState::BOARD_ROWS; ++row) {
-        for (int col = 0; col < Core::GameState::BOARD_COLS; ++col) {
-            Core::PawnType p = pState.getPiece(row, col);
-            if (p == Core::PawnType::EMPTY) continue;
-            int sq = getSquareIndex(row, col);
-            BitBoard b = bbOf(sq);
-            switch (p) {
+    for (int row = 0; row < GameState::BOARD_ROWS; ++row) {
+        for (int col = 0; col < GameState::BOARD_COLS; ++col) {
+            Core::PawnType pawn = pState.getPiece(row, col);
+            if (pawn == Core::PawnType::EMPTY) continue;
+            BitBoard b = bbOf(getSquareIndex(row, col));
+            switch (pawn) {
                 case Core::PawnType::WHITE_PAWN: bb.whitePawns |= b; break;
                 case Core::PawnType::WHITE_KNIGHT: bb.whiteKnights |= b; break;
                 case Core::PawnType::WHITE_BISHOP: bb.whiteBishops |= b; break;
                 case Core::PawnType::WHITE_ROOK: bb.whiteRooks |= b; break;
-                case Core::PawnType::WHITE_QUEEN: bb.whiteQueens |= b; break;
                 case Core::PawnType::WHITE_KING: bb.whiteKing |= b; break;
                 case Core::PawnType::BLACK_PAWN: bb.blackPawns |= b; break;
-                default: break;
+                default: break; // if no match this would result in missing pieces
             }
         }
     }
-    bb.whiteAll = bb.whitePawns | bb.whiteKnights | bb.whiteBishops | bb.whiteRooks | bb.whiteQueens | bb.whiteKing;
+    bb.whiteAll = bb.whitePawns | bb.whiteKnights | bb.whiteBishops | bb.whiteRooks | bb.whiteKing;
     bb.blackAll = bb.blackPawns;
     bb.occupied = bb.whiteAll | bb.blackAll;
     return bb;
 }
 
-Bitboards getBitBoardFromFen(std::string_view pFen) {
-    GameState state = GameState::fromFen(pFen);
-    return getBitBoardFromState(state);
-}
+Bitboards getBitBoardFromFen(std::string_view pFen) { return getBitBoardFromState(GameState::fromFen(pFen)); }
 
-// Walks in (pDeltaRow, pDeltaCol) direction from pFromSquare until blocked or off board
 static inline BitBoard slidingMovesFrom(int pFromSquare, int pDeltaRow, int pDeltaCol, BitBoard pOccupied) {
     int row = getRow(pFromSquare);
     int col = getCol(pFromSquare);

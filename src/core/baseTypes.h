@@ -24,7 +24,6 @@ namespace Core {
 			WHITE_KNIGHT = 'N',
 			WHITE_ROOK = 'R',
 			WHITE_BISHOP = 'B',
-			WHITE_QUEEN = 'Q',
 			WHITE_KING = 'K',
 		};
 

@@ -1,5 +1,5 @@
 //
-// Created by Sven Hockers on 29/09/2025.
+// Created by Sven Hockers on 10/10/2025.
 //
 
 #pragma once
@@ -19,6 +19,8 @@ namespace Tables {
 
         bool save(const std::string& pPath) const;
         bool load(const std::string& pPath);
+
+        static void generateOpenBook();
 
     private:
         std::unordered_map<std::uint64_t, std::vector<Core::Move>> mKeyToMoves;

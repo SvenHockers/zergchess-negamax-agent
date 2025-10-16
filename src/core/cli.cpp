@@ -66,6 +66,7 @@ namespace Core {
         std::cout << "  undo    - Undo last move\n";
         std::cout << "  fen     - Show current FEN\n";
         std::cout << "  load    - Load position from FEN\n";
+        std::cout << "  train   - Generate opening book\n";
         std::cout << "\nPress Enter to continue...";
         std::cin.ignore();
     }
@@ -101,6 +102,7 @@ namespace Core {
         if (pInput == "undo" || pInput == "u") return Command::UNDO;
         if (pInput == "fen" || pInput == "f") return Command::FEN;
         if (pInput == "load" || pInput == "l" || pInput == "restart") return Command::LOAD;
+        if (pInput == "train") return Command::TRAIN;
         return Command::MOVE;
     }
 
@@ -132,9 +134,8 @@ namespace Core {
         showHeader();
 
         std::cout << "Enter starting FEN position:\n";
-        std::cout << "Default: " << GameState::INITIAL_FEN << "\n";
         std::cout << "FEN format: <board> <active_color> <en_passant> <fullmove_number>\n";
-        std::cout << "Example: ppppp/ppppp/ppppp/8/8/8/PPPPPP/RNBQK w - 1\n\n";
+        std::cout << "Example: " << GameState::INITIAL_FEN << "\n";
         std::cout << "FEN: ";
 
         std::string input;

@@ -11,13 +11,13 @@
 
 namespace Tables {
     // Bound type for TT entries
-    enum class Bound { VALID, LOWER, UPPER };
+    enum class Bound { EXACT, LOWER, UPPER };
 
     // Unified TT entry type
     struct TTEntry {
         int depth { -1 };
         int score { 0 };
-        Bound flag { Bound::VALID };
+        Bound flag { Bound::EXACT };
         Core::Move bestMove {};
     };
 
@@ -35,8 +35,8 @@ namespace Tables {
         }
 
         void store(std::uint64_t key, int depth, int score, Bound flag, const Core::Move& best) {
-            auto& r = mMap[key];
-            if (depth >= r.depth) { r.depth = depth; r.score = score; r.flag = flag; r.bestMove = best; }
+            auto& result = mMap[key];
+            if (depth >= result.depth) { result.depth = depth; result.score = score; result.flag = flag; result.bestMove = best; }
         }
 
         bool save(const std::string& /*path*/) const { return true; }

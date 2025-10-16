@@ -5,11 +5,14 @@
 #include "game.h"
 #include "bot/bot.h"
 #include "cli.h"
-#include "bot/search/negamax_with_tt.h"
-// training helpers
+#include "bot/search/negamaxWithTT.h"
 #include "bot/tables/hashing/zobrist.h"
-#include "bot/tables/opening_book.h"
+#include "bot/tables/openingBook.h"
 #include "bot/tables/transposition_table.h"
+#include "bot/evaluation/eval.h"
+#include <vector>
+#include <algorithm>
+#include <iostream>
 #include <unordered_map>
 #include <string>
 
@@ -22,6 +25,14 @@ namespace Core {
 		std::string gameFen = pFen.empty() ? CLI::promptForFen() : pFen;
 		GameState state = GameState::fromFen(gameFen);
 		sPlayerSide = CLI::promptForSide();
+
+		// Try to load opening book. NOTE THIS NEEDS TO BE IN THE SAME DIR
+		const std::string bookPath = "opening_book.bin";
+		if (Bot::loadOpeningBook(bookPath)) {
+			std::cout << "Loaded opening book: " << bookPath << "\n";
+		} else {
+			std::cout << "No opening book loaded (looking for '" << bookPath << "').\n";
+		}
 
 		CLI::showHeader();
 		while (state.mStatus == GameStatus::NOT_DONE) {
@@ -53,49 +64,6 @@ namespace Core {
 		if (state.mStatus != GameStatus::NOT_DONE) { CLI::showGameOver(state); }
 	}
 
-	void Game::trainBot() {
-		// Minimal self-play to populate opening book with top-1 move per position
-		Tables::OpeningBook& book = Bot::openingBook();
-		Tables::TranspositionTable& tt = Bot::transpositionTable();
-		Bot::setUseOpeningBook(false); // avoid bootstrapping from an existing book
-		book.clear();
-
-		const int kGames = 50;
-		const int kMaxPly = 16;
-
-		std::unordered_map<std::uint64_t, std::unordered_map<std::string, int>> counts;
-
-		for (int g = 0; g < kGames; ++g) {
-			GameState s = GameState::fromFen(GameState::INITIAL_FEN);
-			for (int ply = 0; ply < kMaxPly; ++ply) {
-				if (s.mStatus != GameStatus::NOT_DONE) { break; }
-				// Keep TT small/clean across plies
-                tt.clear();
-				SearchResult res = Bot::getSearchResult(s);
-				if (!res.bestMove.isValid(s)) { break; }
-                std::uint64_t key = Tables::ZobristHasher::instance().getHash(s);
-				std::string moveStr = res.bestMove.toString();
-				counts[key][moveStr]++;
-				s.applyMove(res.bestMove);
-			}
-		}
-
-		// Finalize: keep top-1 move per key
-		for (auto& [key, mvCounts] : counts) {
-			std::string bestMoveStr;
-			int bestCount = -1;
-			for (auto& [m, c] : mvCounts) {
-				if (c > bestCount) { bestCount = c; bestMoveStr = m; }
-			}
-			if (!bestMoveStr.empty()) {
-				Core::Move mv = Core::Move::fromString(bestMoveStr);
-				book.add(key, { mv });
-			}
-		}
-
-		Bot::setUseOpeningBook(true);
-	}
-
 	bool Game::isPlayerMove(PlayerSide pSide, const GameState& pState) {
 		switch (pSide) {
 			case PlayerSide::HUMAN_WHITE_BOT_BLACK: return pState.mWhiteToMove;
@@ -124,6 +92,9 @@ namespace Core {
 				CLI::showMoveResult("load", true, "New FEN loaded");
 				sPlayerSide = CLI::promptForSide();
 			} break;
+			case Command::TRAIN:
+				Tables::OpeningBook::generateOpenBook();
+				break;
 			case Command::MOVE:
 				try {
 					std::string rawInput = pInput;

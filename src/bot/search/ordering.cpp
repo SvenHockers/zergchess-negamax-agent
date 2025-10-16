@@ -16,15 +16,14 @@ static inline int pieceValue(PawnType p) {
 		case PawnType::WHITE_KNIGHT: return 300;
 		case PawnType::WHITE_BISHOP: return 350;
 		case PawnType::WHITE_ROOK: return 500;
-		case PawnType::WHITE_QUEEN: return 900;
-		case PawnType::WHITE_KING: return 0;
+		case PawnType::WHITE_KING: return 100;
 		default: return 0;
 	}
 }
 
 void orderMoves(const GameState& pState, const Move* pTTBestMove, std::vector<Move>& pMoves) {
 	std::stable_sort(pMoves.begin(), pMoves.end(), [&](const Move& moveA, const Move& moveB){
-		// If a transposition table best move is provided, prefer it first
+		// If a transposition table best move is provided prefer it first
 		if (pTTBestMove) {
 			bool isMoveATT = (moveA == *pTTBestMove);
 			bool isMoveBTT = (moveB == *pTTBestMove);
@@ -32,7 +31,7 @@ void orderMoves(const GameState& pState, const Move* pTTBestMove, std::vector<Mo
 				return isMoveATT; // Place TT move first
 			}
 		}
-		// For captures, prefer moves that capture higher-value pieces
+		// For captures prefer moves that capture higher-value pieces
 		auto [moveATargetRow, moveATargetCol] = moveA.mTo.toArrayIndex();
 		auto [moveBTargetRow, moveBTargetCol] = moveB.mTo.toArrayIndex();
 

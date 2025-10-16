@@ -2,8 +2,8 @@
 // Created by Sven Hockers on 27/09/2025.
 //
 
-#include "base_types.h"
-#include "game_state.h"
+#include "baseTypes.h"
+#include "gameState.h"
 #include "bot/evaluation/eval.h"
 
 namespace Evaluation {
@@ -15,8 +15,7 @@ namespace Evaluation {
             case Core::PawnType::WHITE_KNIGHT: return 300;
             case Core::PawnType::WHITE_BISHOP: return 350;
             case Core::PawnType::WHITE_ROOK: return 500;
-            case Core::PawnType::WHITE_QUEEN: return 800;
-            case Core::PawnType::WHITE_KING: return 0;
+            case Core::PawnType::WHITE_KING: return 100;
         }
         return 0;
     }

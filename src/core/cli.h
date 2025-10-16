@@ -5,8 +5,8 @@
 #pragma once
 
 #include <string>
-#include "game_state.h"
-#include "player_side.h"
+#include "gameState.h"
+#include "playerSide.h"
 
 namespace Core {
 enum class Command {
@@ -16,6 +16,7 @@ enum class Command {
     FEN,
     UNDO,
     LOAD,
+    TRAIN,
     UNKNOWN
 };
 

@@ -10,7 +10,7 @@
 #include <cassert>
 #include <optional>
 #include <string>
-#include "base_types.h"
+#include "baseTypes.h"
 #include "coordinate.h"
 #include "move.h"
 
@@ -57,7 +57,7 @@ struct GameState {
     
     std::string toFen() const;
     static GameState fromFen(std::string_view pFen);
-    static constexpr const char* INITIAL_FEN = "ppppp/ppppp/ppppp/8/8/8/PPPPPP/KRNB w - 1";
+    static constexpr const char* INITIAL_FEN = "ppppp/ppppp/ppppp/5/5/5/PPPPPP/KRNB w - 1";
     
     void applyMove(const Move& pMove);
     void undoMove();

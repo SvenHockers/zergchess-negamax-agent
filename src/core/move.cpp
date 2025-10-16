@@ -3,8 +3,8 @@
 //
 
 #include "move.h"
-#include "base_types.h"
-#include "game_state.h"
+#include "baseTypes.h"
+#include "gameState.h"
 #include <stdexcept>
 #include <sstream>
 #include <cstdlib>
@@ -143,22 +143,6 @@ bool Move::isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece, c
         }
         case PawnType::WHITE_ROOK: {
             if (!((deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0))) return false;
-            int stepRow = (deltaRow == 0) ? 0 : (deltaRow > 0 ? 1 : -1);
-            int stepCol = (deltaCol == 0) ? 0 : (deltaCol > 0 ? 1 : -1);
-            int r = fromRowIndex + stepRow;
-            int c = fromColIndex + stepCol;
-            while (r != toRowIndex || c != toColIndex) {
-                if (pState.getPiece(r, c) != PawnType::EMPTY) { return false; }
-                r += stepRow;
-                c += stepCol;
-            }
-            return true;
-        }
-        case PawnType::WHITE_QUEEN: {
-            int ar = std::abs(deltaRow), ac = std::abs(deltaCol);
-            bool isDiag = (ar == ac && ar != 0);
-            bool isOrth = (deltaRow == 0 && deltaCol != 0) || (deltaCol == 0 && deltaRow != 0);
-            if (!(isDiag || isOrth)) return false;
             int stepRow = (deltaRow == 0) ? 0 : (deltaRow > 0 ? 1 : -1);
             int stepCol = (deltaCol == 0) ? 0 : (deltaCol > 0 ? 1 : -1);
             int r = fromRowIndex + stepRow;

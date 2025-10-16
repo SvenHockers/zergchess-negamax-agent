@@ -3,31 +3,34 @@
 //
 
 #include "bot.h"
-#include "bot/search/negamax_with_tt.h"
+#include "bot/search/negamaxWithTT.h"
 #include "bot/evaluation/eval.h"
-#include "bot/tables/opening_book.h"
+#include "bot/tables/openingBook.h"
 #include "bot/tables/transposition_table.h"
 
 using namespace Core;
 
-// Static singletons for minimal resource use
-static Tables::TranspositionTable gTT(64ULL * 1024ULL * 1024ULL);
-static Tables::OpeningBook gBook;
+static Tables::TranspositionTable TT(64ULL * 1024ULL * 1024ULL);
+static Tables::OpeningBook book;
 
 bool Bot::sUseOpeningBook = true;
 
+// I played around with testing 2 different eval functions
+// static int MoveEvaluation(const Core::GameState& pState) {
+// 	return pState.mWhiteToMove ? Evaluation::EvaluateWhiteDefence(pState) : Evaluation::EvaluateExponentialLandscape(pState);
+// }
 static int MoveEvaluation(const Core::GameState& pState) {
-	return pState.mWhiteToMove ? Evaluation::EvaluateWhiteDefence(pState) : Evaluation::EvaluateExponentialLandscape(pState);
+	return Evaluation::EvaluateSumOfExponentialPiecesWithWinCheck(pState);
 }
 
 SearchResult Bot::getSearchResult(GameState &pState) {
-	SearchLimits limits{8, 0, 0};
+	int max_depth = 10; // hardcoded this through empirical experimentation
 	
-	Tables::OpeningBook* bookPtr = sUseOpeningBook ? &gBook : nullptr;
-    return Search::negamaxSearchTT(pState, limits, gTT, bookPtr, &MoveEvaluation);
+	Tables::OpeningBook* bookPtr = sUseOpeningBook ? &book : nullptr;
+    return Search::negamaxSearchTT(pState, max_depth, TT, bookPtr, &MoveEvaluation);
 }
 
-Tables::OpeningBook &Bot::openingBook() { return gBook; }
-Tables::TranspositionTable &Bot::transpositionTable() { return gTT; }
+Tables::OpeningBook &Bot::openingBook() { return book; }
+Tables::TranspositionTable &Bot::transpositionTable() { return TT; }
 void Bot::setUseOpeningBook(bool pEnable) { sUseOpeningBook = pEnable; }
 

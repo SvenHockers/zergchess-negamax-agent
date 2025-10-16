@@ -6,7 +6,7 @@
 
 #include <string>
 #include <string_view>
-#include "base_types.h"
+#include "baseTypes.h"
 #include "coordinate.h"
 
 namespace Core {
@@ -32,7 +32,7 @@ struct Move {
     
     std::string toString() const;
     static Move fromString(std::string_view pMoveStr);
-    
+
     bool isValid() const;
     bool isValid(const GameState& pState) const;
     bool isPieceMoveValid(Coordinate pFrom, Coordinate pTo, PawnType pPiece, const GameState& pState) const;

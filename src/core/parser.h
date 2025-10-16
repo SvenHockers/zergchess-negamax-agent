@@ -6,7 +6,7 @@
 #include <string>
 #include <array>
 #include <map>
-#include "base_types.h"
+#include "baseTypes.h"
 
 namespace Core {
 	#ifndef ZERGCHESS_NEGAMAX_AGENT_PARSER_H

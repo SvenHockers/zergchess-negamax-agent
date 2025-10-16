@@ -40,7 +40,6 @@ namespace Tables {
 			case PawnType::WHITE_BISHOP: return 3;
 			case PawnType::WHITE_ROOK: return 4;
 			case PawnType::WHITE_KING: return 5;
-			case PawnType::WHITE_QUEEN: return 6;
 			case PawnType::EMPTY: default: return -1;
 		}
 	}
@@ -59,7 +58,6 @@ namespace Tables {
 		}
 		if (state.mWhiteToMove) { key ^= mSideToMove; }
 		if (!state.mWhiteToMove && state.mEnPassantTarget.has_value()) {
-			// White just double-pushed; EP target is on row 3 (index 2). Black pawns that can capture sit on row 4 (index 3).
 			int epCol = colToIndex(state.mEnPassantTarget->mCol);
 			int epPawnRow = rowToIndex(state.mEnPassantTarget->mRow) + 1; // row of potential black pawn
 			bool eligible = false;

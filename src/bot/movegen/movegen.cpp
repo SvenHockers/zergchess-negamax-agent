@@ -1,40 +1,37 @@
 //
-// Created by Sven Hockers on 23/09/2025.
+// Created by Sven Hockers on 01/10/2025.
 //
 
 #include "bot/movegen/movegen.h"
 #include "bot/movegen/bitboards.h"
 #include "core/bitboard.h"
-#include "core/attack_bb.h"
+#include "core/attackBB.h"
 #include <cctype>
 
 using namespace Core;
 
 namespace MoveGen {
-    void generateAllPseudoLegalMoves(const GameState& pState, std::vector<Move>& pOut) {
+    void generateMoves(const GameState& pState, std::vector<Move>& pOut) {
         static bool sInited = false;
-        if (!sInited) { Core::AttackBB::init(); sInited = true; }
+        if (!sInited) { AttackBB::init(); sInited = true; }
         pOut.clear();
         pOut.reserve(64);
 
-        // Build bitboards from current array board (non-invasive integration)
-        // Use persistent bitboards from GameState
         Bitboards bb;
         bb.whitePawns = pState.mBBWhitePawns;
         bb.whiteKnights = pState.mBBWhiteKnights;
         bb.whiteBishops = pState.mBBWhiteBishops;
         bb.whiteRooks = pState.mBBWhiteRooks;
-        bb.whiteQueens = pState.mBBWhiteQueens;
         bb.whiteKing = pState.mBBWhiteKing;
         bb.blackPawns = pState.mBBBlackPawns;
         bb.whiteAll = pState.mBBWhiteAll;
         bb.blackAll = pState.mBBBlackAll;
         bb.occupied = pState.mBBOccupied;
 
-        auto squareToCoord = [&](int pSq) {
-            int r = getRow(pSq);
-            int c = getCol(pSq);
-            return Coordinate::fromArrayIndex(r, c);
+        auto squareToCoord = [&](int pSquare) {
+            int row = getRow(pSquare);
+            int col = getCol(pSquare);
+            return Coordinate::fromArrayIndex(row, col);
         };
 
         auto emitMove = [&](int pFromSq, int pToSq, PawnType pPiece, bool pIsEP=false, bool pIsPromo=false, PawnType pPromoPiece=PawnType::EMPTY){
@@ -47,33 +44,31 @@ namespace MoveGen {
             if (m.isValid(pState)) pOut.push_back(m);
         };
 
-        BitBoard own = pState.mWhiteToMove ? bb.whiteAll : bb.blackAll;
-        BitBoard opp = pState.mWhiteToMove ? bb.blackAll : bb.whiteAll;
+        BitBoard ownBB = pState.mWhiteToMove ? bb.whiteAll : bb.blackAll;
+        BitBoard opponentBB = pState.mWhiteToMove ? bb.blackAll : bb.whiteAll;
 
-        // Generate Pawn moves
         if (pState.mWhiteToMove) {
             BitBoard pawns = bb.whitePawns;
-            BitBoard tmp = pawns;
-            while (tmp) {
-                int from = popLsbIndex(tmp);
-                int fromR = getRow(from), fromC = getCol(from);
-                // single push
-                int toR = fromR + 1; int toC = fromC;
-                if (toR < GameState::BOARD_ROWS) {
-                    int to = getSquareIndex(toR, toC);
+            BitBoard tempBB = pawns;
+            while (tempBB) {
+                int from = popLsbIndex(tempBB);
+                int fromRow = getRow(from);
+                int fromCol = getCol(from);
+                int toRow = fromRow + 1; int toCol = fromCol;
+                if (toRow < GameState::BOARD_ROWS) {
+                    int to = getSquareIndex(toRow, toCol);
                     if ((bbOf(to) & bb.occupied) == 0) {
-                        bool promo = (toR == GameState::BOARD_ROWS - 1);
-                        emitMove(from, to, PawnType::WHITE_PAWN, false, promo, promo ? PawnType::WHITE_QUEEN : PawnType::EMPTY);
+                        bool isPromotion = (toRow == GameState::BOARD_ROWS - 1);
+                        emitMove(from, to, PawnType::WHITE_PAWN, false, isPromotion, isPromotion ? PawnType::WHITE_ROOK : PawnType::EMPTY);
                     }
                 }
                 // captures
-                BitBoard caps = Core::AttackBB::WHITE_PAWN_ATTACKS[from] & opp;
-                BitBoard ct = caps;
+                BitBoard captures = AttackBB::WHITE_PAWN_ATTACKS[from] & opponentBB;
+                BitBoard ct = captures;
                 while (ct) { int to = popLsbIndex(ct); emitMove(from, to, PawnType::WHITE_PAWN); }
-                // en passant (if present)
                 if (pState.mEnPassantTarget.has_value()) {
                     int epSq = getSquareIndex(pState.mEnPassantTarget->mRow, pState.mEnPassantTarget->mCol);
-                    if (Core::AttackBB::WHITE_PAWN_ATTACKS[from] & bbOf(epSq)) { emitMove(from, epSq, PawnType::WHITE_PAWN, true, false); }
+                    if (AttackBB::WHITE_PAWN_ATTACKS[from] & bbOf(epSq)) { emitMove(from, epSq, PawnType::WHITE_PAWN, true, false); }
                 }
             }
         } else {
@@ -81,51 +76,65 @@ namespace MoveGen {
             BitBoard tmp = pawns;
             while (tmp) {
                 int from = popLsbIndex(tmp);
-                int fromR = getRow(from), fromC = getCol(from);
-                // single push (black moves down)
-                int toR = fromR - 1; int toC = fromC;
-                if (toR >= 0) {
-                    int to = getSquareIndex(toR, toC);
-                    if ((bbOf(to) & bb.occupied) == 0) {
-                        emitMove(from, to, PawnType::BLACK_PAWN);
-                    }
+                int fromRow = getRow(from);
+                int fromCol = getCol(from);
+                int toRow = fromRow - 1;
+                int toCol = fromCol;
+                if (toRow >= 0) {
+                    int to = getSquareIndex(toRow, toCol);
+                    if ((bbOf(to) & bb.occupied) == 0) { emitMove(from, to, PawnType::BLACK_PAWN); }
                 }
-                BitBoard caps = Core::AttackBB::BLACK_PAWN_ATTACKS[from] & opp;
-                BitBoard ct = caps;
+                BitBoard captures = AttackBB::BLACK_PAWN_ATTACKS[from] & opponentBB;
+                BitBoard ct = captures;
                 while (ct) { int to = popLsbIndex(ct); emitMove(from, to, PawnType::BLACK_PAWN); }
                 if (pState.mEnPassantTarget.has_value()) {
                     int epSq = getSquareIndex(pState.mEnPassantTarget->mRow, pState.mEnPassantTarget->mCol);
-                    if (Core::AttackBB::BLACK_PAWN_ATTACKS[from] & bbOf(epSq)) { emitMove(from, epSq, PawnType::BLACK_PAWN, true, false); }
+                    if (AttackBB::BLACK_PAWN_ATTACKS[from] & bbOf(epSq)) { emitMove(from, epSq, PawnType::BLACK_PAWN, true, false); }
                 }
             }
         }
 
-        // Generate Knight moves
         if (pState.mWhiteToMove) {
-            BitBoard k = bb.whiteKnights; while (k) { int from = popLsbIndex(k); BitBoard moves = Core::AttackBB::KNIGHT_ATTACKS[from] & ~own; BitBoard t = moves; while (t) { int to = popLsbIndex(t); emitMove(from, to, PawnType::WHITE_KNIGHT); } }
-        } else {
-            BitBoard k = 0; // no black knights currently
-            while (k) { int from = popLsbIndex(k); BitBoard moves = Core::AttackBB::KNIGHT_ATTACKS[from] & ~own; BitBoard t = moves; while (t) { int to = popLsbIndex(t); emitMove(from, to, PawnType::BLACK_PAWN); } }
-        }
-
-        // Generate Bishop moves
-        if (pState.mWhiteToMove) {
-            BitBoard b = bb.whiteBishops; while (b) { int from = popLsbIndex(b); BitBoard moves = bishopAttacksFrom(from, bb.occupied) & ~own; BitBoard t = moves; while (t) { int to = popLsbIndex(t); emitMove(from, to, PawnType::WHITE_BISHOP); } }
-        }
-
-        // Generate Rook moves
-        if (pState.mWhiteToMove) {
-            BitBoard r = bb.whiteRooks; while (r) { int from = popLsbIndex(r); BitBoard moves = rookAttacksFrom(from, bb.occupied) & ~own; BitBoard t = moves; while (t) { int to = popLsbIndex(t); emitMove(from, to, PawnType::WHITE_ROOK); } }
-        }
-
-        // Generate Queen moves
-        if ( .mWhiteToMove) {
-            BitBoard q = bb.whiteQueens; while (q) { int from = popLsbIndex(q); BitBoard moves = (rookAttacksFrom(from, bb.occupied) | bishopAttacksFrom(from, bb.occupied)) & ~own; BitBoard t = moves; while (t) { int to = popLsbIndex(t); emitMove(from, to, PawnType::WHITE_QUEEN); } }
-        }
-
-        // Generate King moves
-        if (pState.mWhiteToMove) {
-            BitBoard k = bb.whiteKing; while (k) { int from = popLsbIndex(k); BitBoard moves = Core::AttackBB::KING_ATTACKS[from] & ~own; BitBoard t = moves; while (t) { int to = popLsbIndex(t); emitMove(from, to, PawnType::WHITE_KING); } }
+            BitBoard knightBB = bb.whiteKnights;
+            BitBoard bishopBB = bb.whiteBishops;
+            BitBoard rookBB = bb.whiteRooks;
+            BitBoard kingBB = bb.whiteKing;
+            while (knightBB) {
+                int from = popLsbIndex(knightBB);
+                BitBoard moves = AttackBB::KNIGHT_ATTACKS[from] & ~ownBB;
+                BitBoard t = moves;
+                while (t) {
+                    int to = popLsbIndex(t);
+                    emitMove(from, to, PawnType::WHITE_KNIGHT);
+                }
+            }
+            while (bishopBB) {
+                int from = popLsbIndex(bishopBB);
+                BitBoard moves = bishopAttacksFrom(from, bb.occupied) & ~ownBB;
+                BitBoard t = moves;
+                while (t) {
+                    int to = popLsbIndex(t);
+                    emitMove(from, to, PawnType::WHITE_BISHOP);
+                }
+            }
+            while (rookBB) {
+                int from = popLsbIndex(rookBB);
+                BitBoard moves = rookAttacksFrom(from, bb.occupied) & ~ownBB;
+                BitBoard t = moves;
+                while (t) {
+                    int to = popLsbIndex(t);
+                    emitMove(from, to, PawnType::WHITE_ROOK);
+                }
+            }
+            while (kingBB) {
+                int from = popLsbIndex(kingBB);
+                BitBoard moves = AttackBB::KING_ATTACKS[from] & ~ownBB;
+                BitBoard t = moves;
+                while (t) {
+                    int to = popLsbIndex(t);
+                    emitMove(from, to, PawnType::WHITE_KING);
+                }
+            }
         }
     }
 }

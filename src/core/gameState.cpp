@@ -2,7 +2,7 @@
 // Created by Sven Hockers on 15/09/2025.
 //
 
-#include "game_state.h"
+#include "gameState.h"
 #include "move.h"
 #include "parser.h"
 #include <random>
@@ -227,7 +227,7 @@ GameStatus GameState::checkWinConditions() const {
             PawnType piece = mBoard[row][col];
             if (piece == PawnType::WHITE_PAWN || piece == PawnType::WHITE_KING ||
                 piece == PawnType::WHITE_ROOK || piece == PawnType::WHITE_BISHOP ||
-                piece == PawnType::WHITE_KNIGHT || piece == PawnType::WHITE_QUEEN) {
+                piece == PawnType::WHITE_KNIGHT) {
                 whitePiecesExist = true;
                 break;
             }
@@ -261,7 +261,7 @@ bool GameState::hasLegalMoves() const {
             if (mWhiteToMove) {
                 if (piece == PawnType::WHITE_PAWN || piece == PawnType::WHITE_KING ||
                     piece == PawnType::WHITE_ROOK || piece == PawnType::WHITE_BISHOP ||
-                    piece == PawnType::WHITE_KNIGHT || piece == PawnType::WHITE_QUEEN) {
+                    piece == PawnType::WHITE_KNIGHT) {
                     return true; // At least one white piece exists
                 }
             } else {
@@ -297,7 +297,6 @@ void GameState::recomputeBitboards() {
                 case PawnType::WHITE_KNIGHT: mBBWhiteKnights |= b; break;
                 case PawnType::WHITE_BISHOP: mBBWhiteBishops |= b; break;
                 case PawnType::WHITE_ROOK: mBBWhiteRooks |= b; break;
-                case PawnType::WHITE_QUEEN: mBBWhiteQueens |= b; break;
                 case PawnType::WHITE_KING: mBBWhiteKing |= b; break;
                 case PawnType::BLACK_PAWN: mBBBlackPawns |= b; break;
                 default: break;

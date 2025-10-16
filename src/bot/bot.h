@@ -7,8 +7,8 @@
 #include "core/move.h"
 #include "bot/structs.h"
 #include "bot/tables/transposition_table.h"
-#include "bot/tables/opening_book.h"
-#include "bot/search/negamax_with_tt.h"
+#include "bot/tables/openingBook.h"
+#include "bot/search/negamaxWithTT.h"
 
 class Bot {
 	public:

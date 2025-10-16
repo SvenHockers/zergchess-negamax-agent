@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "core/game_state.h"
+#include "core/gameState.h"
 
 namespace Search {
     using EvaluatorFn = int(*)(const Core::GameState&);
@@ -16,6 +16,8 @@ namespace Evaluation {
     int EvaluateExponentialLandscape(const Core::GameState& pState);
 
     int EvaluateWhiteDefence(const Core::GameState& pState);
+
+    int EvaluateSumOfExponentialPiecesWithWinCheck(const Core::GameState& pState);
 }
 
 

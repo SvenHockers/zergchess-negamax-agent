@@ -2,7 +2,7 @@
 // Created by Sven Hockers on 03/09/2025.
 //
 
-#include "core/base_types.h"
+#include "core/baseTypes.h"
 
 namespace Core {
 	bool isEmpty(PawnType pType) {
@@ -21,7 +21,6 @@ namespace Core {
 			case 'N': return PawnType::WHITE_KNIGHT;
 			case 'B': return PawnType::WHITE_BISHOP;
 			case 'R': return PawnType::WHITE_ROOK;
-			case 'Q': return PawnType::WHITE_QUEEN;
 			case 'K': return PawnType::WHITE_KING;
 			default:  return PawnType::EMPTY;
 		}

@@ -8,8 +8,8 @@
 #define ZERGCHESS_CORE_BITBOARD_H
 
 #include <cstdint>
-#include "base_types.h"
-#include "game_state.h"
+#include "baseTypes.h"
+#include "gameState.h"
 
 namespace Core::BB {
 

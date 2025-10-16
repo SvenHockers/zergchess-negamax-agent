@@ -1,5 +1,5 @@
 //
-// Created by Sven Hockers on 25/09/2025.
+// Created by Sven Hockers on 30/09/2025.
 //
 
 #pragma once
@@ -8,7 +8,7 @@
 #define ZERGCHESS_CORE_ATTACKS_8X5_H
 
 #include <cstdint>
-#include "base_types.h"
+#include "baseTypes.h"
 
 namespace Core::AttackBB {
 

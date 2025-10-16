@@ -9,12 +9,6 @@
 #include "move.h"
 #include "bot/tables/transposition_table.h"
 
-struct SearchLimits {
-	int maxDepth { 1 };
-	std::uint64_t maxNodes { 0 };
-	std::uint64_t timeMs { 0 };
-};
-
 struct SearchResult {
 	Core::Move bestMove {};
 	int score { 0 };

@@ -3,20 +3,19 @@
 // Idea is that white should preserve its pieces as much as possible (since it has less than black) yet should limit how much black can advance.
 //
 
-#include "base_types.h"
-#include "game_state.h"
+#include "baseTypes.h"
+#include "gameState.h"
 
 namespace Evaluation {
 	static int getPieceWeight(Core::PawnType pPiece) {
 		switch (pPiece) {
 			case Core::PawnType::EMPTY: return 0;
-			case Core::PawnType::BLACK_PAWN: return 100;
+			case Core::PawnType::BLACK_PAWN: return -100;
 			case Core::PawnType::WHITE_PAWN: return 100;
 			case Core::PawnType::WHITE_KNIGHT: return 300;
 			case Core::PawnType::WHITE_BISHOP: return 350;
 			case Core::PawnType::WHITE_ROOK: return 500;
-			case Core::PawnType::WHITE_QUEEN: return 800;
-			case Core::PawnType::WHITE_KING: return 0;
+			case Core::PawnType::WHITE_KING: return 100;
 		}
 		return 0;
 	}
@@ -29,7 +28,7 @@ namespace Evaluation {
 				Core::PawnType piece = pState.getPiece(row, col);
 				score += getPieceWeight(piece);
 				if (piece == Core::PawnType::BLACK_PAWN) {
-					score += 1 << (Core::GameState::BOARD_ROWS - row);
+					score -= 1 << (Core::GameState::BOARD_ROWS - row);
 				}
 			}
 		}
