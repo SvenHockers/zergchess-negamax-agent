@@ -27,8 +27,7 @@ namespace Search {
         int score;
     };
 
-    // Compute scores for all root moves without selecting a single best move.
-    // Returns a list of moves with their scores, sorted descending by score.
+    // this method is used for the opening book as we want to store multiple moves (i.e. multiple plies and if enemy is not optimal a k-number of best moves)
     std::vector<MoveScore> negamaxRootScoresTT(Core::GameState& pState,
                                               int pMaxDepth,
                                               Tables::TranspositionTable& pTT,

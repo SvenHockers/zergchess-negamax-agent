@@ -84,7 +84,7 @@ namespace Tables {
         std::string topNumMovesInput; std::getline(std::cin, topNumMovesInput);
         if (!topNumMovesInput.empty()) { try { topNumMoves = std::stoul(topNumMovesInput); } catch (...) {} }
 
-        std::cout << "Enter number of iterations (plies) to store per seed/side (default 1): ";
+        std::cout << "Enter number of plies to store: ";
         int maxIterations = 1; std::string iterationInput; std::getline(std::cin, iterationInput);
         if (!iterationInput.empty()) { try { maxIterations = std::stoi(iterationInput); } catch (...) {} }
 
@@ -92,7 +92,7 @@ namespace Tables {
         OpeningBook& openingBook = Bot::openingBook(); openingBook.clear();
         TranspositionTable& transpositionTable = Bot::transpositionTable();
 
-        std::cout << "Generating opening book for " << fenSeeds.size() << " seed(s)\n";
+        std::cout << "Generating opening book for " << fenSeeds.size() << " seeds\n";
 
         std::size_t positionsProcessed = 0;
         for (std::size_t fenIndex = 0; fenIndex < fenSeeds.size(); ++fenIndex) {
@@ -107,7 +107,7 @@ namespace Tables {
                 for (int iterationIndex = 0; iterationIndex < maxIterations; ++iterationIndex) {
                     if (currentState.mStatus != Core::GameStatus::NOT_DONE) { break; }
                     transpositionTable.clear();
-                    std::cout << "  [" << (fenIndex + 1) << "/" << fenSeeds.size() << "] " << (currentState.mWhiteToMove ? "white" : "black") << " it " << (iterationIndex + 1) << "/" << maxIterations << "..." << std::flush;
+                    std::cout << "  [" << (fenIndex + 1) << "/" << fenSeeds.size() << "] " << " iteration " << (iterationIndex + 1) << "/" << maxIterations << "..." << std::flush;
 
                     auto scoredMoves = Search::negamaxRootScoresTT(currentState, maxDepth, transpositionTable, &Evaluation::EvaluateSumOfExponentialPiecesWithWinCheck);
                     if (!scoredMoves.empty()) {
@@ -126,6 +126,7 @@ namespace Tables {
             }
         }
 
+        // hard coded openingbook file for now
         const std::string bookPath = "opening_book.bin";
         if (!openingBook.save(bookPath)) {
             std::cerr << "Failed to save opening book to " << bookPath << "\n";

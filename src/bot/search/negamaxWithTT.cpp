@@ -19,11 +19,7 @@ using namespace Core;
 namespace { }
 
 namespace Search {
-    SearchResult negamaxSearchTT(GameState& pState,
-                              int pMaxDepth,
-                              Tables::TranspositionTable& pTT,
-                              Tables::OpeningBook* pBook,
-                              EvaluatorFn pEvaluator) {
+    SearchResult negamaxSearchTT(GameState& pState, int pMaxDepth, Tables::TranspositionTable& pTT, Tables::OpeningBook* pBook, EvaluatorFn pEvaluator) {
 		SearchResult result;
 		result.depth = pMaxDepth;
 		result.nodes = 0;
@@ -66,10 +62,7 @@ namespace Search {
 		return result;
 	}
 
-    std::vector<MoveScore> negamaxRootScoresTT(GameState& pState,
-                                               int pMaxDepth,
-                                               Tables::TranspositionTable& pTT,
-                                               EvaluatorFn pEvaluator) {
+    std::vector<MoveScore> negamaxRootScoresTT(GameState& pState, int pMaxDepth, Tables::TranspositionTable& pTT, EvaluatorFn pEvaluator) {
         std::vector<Move> moves;
         MoveGen::generateMoves(pState, moves);
         std::vector<MoveScore> results;
