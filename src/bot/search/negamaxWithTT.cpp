@@ -4,6 +4,7 @@
 
 #include "negamaxWithTT.h"
 
+#include <algorithm>
 #include <iostream>
 #include <limits>
 #include <unordered_map>
