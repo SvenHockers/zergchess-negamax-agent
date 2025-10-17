@@ -57,7 +57,7 @@ struct GameState {
     
     std::string toFen() const;
     static GameState fromFen(std::string_view pFen);
-    static constexpr const char* INITIAL_FEN = "ppppp/ppppp/ppppp/5/5/5/PPPPPP/KRNB w - 1";
+    static constexpr const char* INITIAL_FEN = "ppppp/ppppp/ppppp/5/5/5/PPPPPP/KRNB1 w - 1";
     
     void applyMove(const Move& pMove);
     void undoMove();
