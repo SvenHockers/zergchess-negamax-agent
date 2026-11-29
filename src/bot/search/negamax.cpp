@@ -17,6 +17,7 @@ namespace Search {
 		int storedDepth; int storedScore; Tables::Bound storedFlag; Move storedMove;
 
 		pNodes++;
+    int OriginalAlpha = pAlpha;
 		const std::uint64_t hash = Tables::ZobristHasher::instance().getHash(pState);
 		bool entryExists = pTT.retrieve(hash, storedDepth, storedScore, storedFlag, storedMove);
 
@@ -54,7 +55,7 @@ namespace Search {
 		}
 
 		Tables::Bound flag = Tables::Bound::EXACT;
-		if (bestScore <= pAlpha) flag = Tables::Bound::UPPER;
+		if (bestScore <= OriginalAlpha) flag = Tables::Bound::UPPER;
 		if (bestScore >= pBeta) flag = Tables::Bound::LOWER;
 		if (!moves.empty()) { pTT.store(hash, pDepth, bestScore, flag, bestMoveLocal); }
 		return bestScore;
