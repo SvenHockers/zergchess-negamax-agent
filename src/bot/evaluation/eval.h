@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "core/gameState.h"
+#include "core/headers/gameState.h"
 
 namespace Search {
     using EvaluatorFn = int(*)(const Core::GameState&);

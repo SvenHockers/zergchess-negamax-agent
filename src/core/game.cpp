@@ -2,10 +2,10 @@
 // Created by Sven Hockers on 27/09/2025.
 //
 
-#include "game.h"
-#include "bot/bot.h"
-#include "cli.h"
+#include "core/headers/game.h"
+#include "core/headers/cli.h"
 #include "bot/search/negamaxWithTT.h"
+#include "bot/bot.h"
 #include "bot/tables/hashing/zobrist.h"
 #include "bot/tables/openingBook.h"
 #include "bot/tables/transposition_table.h"

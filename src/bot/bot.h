@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "core/move.h"
+#include "core/headers/move.h"
 #include "bot/structs.h"
 #include "bot/tables/transposition_table.h"
 #include "bot/tables/openingBook.h"

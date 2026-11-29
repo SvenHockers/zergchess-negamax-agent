@@ -2,7 +2,7 @@
 // Created by Sven Hockers on 03/09/2025.
 //
 
-#include "core/baseTypes.h"
+#include "core/headers/baseTypes.h"
 
 namespace Core {
 	bool isEmpty(PawnType pType) {

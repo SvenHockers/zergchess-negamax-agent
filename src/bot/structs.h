@@ -6,7 +6,7 @@
 #ifndef ZERGCHESS_TYPES_H
 #define ZERGCHESS_TYPES_H
 #include <cstdint>
-#include "move.h"
+#include "core/headers/move.h"
 #include "bot/tables/transposition_table.h"
 
 struct SearchResult {

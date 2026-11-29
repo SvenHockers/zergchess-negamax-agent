@@ -2,7 +2,7 @@
 // Created by Sven Hockers on 04/09/2025.
 //
 
-#include "coordinate.h"
+#include "core/headers/coordinate.h"
 #include <stdexcept>
 #include <sstream>
 #include <cctype>

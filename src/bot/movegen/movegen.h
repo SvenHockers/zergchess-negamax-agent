@@ -8,8 +8,8 @@
 #define ZERGCHESS_MOVEGEN_H
 
 #include <vector>
-#include "core/gameState.h"
-#include "core/move.h"
+#include "core/headers/gameState.h"
+#include "core/headers/move.h"
 // bitboard attack init
 namespace MoveGen { void initAttackMasks(); }
 

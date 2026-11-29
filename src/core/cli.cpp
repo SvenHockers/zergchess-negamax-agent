@@ -2,9 +2,9 @@
 // Created by Sven Hockers on 16/09/2025.
 //
 
-#include "cli.h"
-#include "parser.h"
-#include "move.h"
+#include "core/headers/cli.h"
+#include "core/headers/parser.h"
+#include "core/headers/move.h"
 #include <iostream>
 #include <iomanip>
 #include <sstream>

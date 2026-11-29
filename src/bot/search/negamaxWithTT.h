@@ -8,8 +8,8 @@
 #include <cstdint>
 #include <vector>
 #include "bot/structs.h"
-#include "core/gameState.h"
-#include "core/move.h"
+#include "core/headers/gameState.h"
+#include "core/headers/move.h"
 #include "bot/tables/transposition_table.h"
 #include "bot/evaluation/eval.h"
 

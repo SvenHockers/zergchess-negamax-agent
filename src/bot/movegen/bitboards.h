@@ -9,8 +9,8 @@
 
 #include <cstdint>
 #include <string_view>
-#include "core/baseTypes.h"
-#include "core/gameState.h"
+#include "core/headers/baseTypes.h"
+#include "core/headers/gameState.h"
 
 namespace MoveGen {
 

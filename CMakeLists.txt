@@ -14,8 +14,6 @@ endif()
 
 # Include directories
 include_directories(src)
-include_directories(src/core)
-include_directories(src/botOld)
 
 # Source files
 set(SOURCES
@@ -27,14 +25,10 @@ set(SOURCES
         src/core/parser.cpp
         src/core/cli.cpp
         src/core/game.cpp
-        src/core/game.h
-        src/core/game.h
-        src/core/game.cpp
-        src/core/game.cpp
-        src/core/game.h
-        src/core/bitboard.h
+        src/core/headers/game.h
+        src/core/headers/bitboard.h
         src/core/attackBB.cpp
-        src/core/attackBB.h
+        src/core/headers/attackBB.h
         src/bot/bot.cpp
         src/bot/bot.h
         src/bot/structs.h
@@ -55,7 +49,7 @@ set(SOURCES
         src/bot/movegen/movegen.h
         src/bot/movegen/bitboards.cpp
         src/bot/movegen/bitboards.h
-        src/bot/evaluation/whitedefence.cpp
+        src/bot/evaluation/whiteDefence.cpp
         src/bot/evaluation/AgressiveWhiteDefence.cpp
         src/bot/evaluation/SumofExponentialPiecesWithWinCheck.cpp
 )

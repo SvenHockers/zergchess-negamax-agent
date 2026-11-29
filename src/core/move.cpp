@@ -2,9 +2,9 @@
 // Created by Sven Hockers on 15/09/2025.
 //
 
-#include "move.h"
-#include "baseTypes.h"
-#include "gameState.h"
+#include "core/headers/move.h"
+#include "core/headers/baseTypes.h"
+#include "core/headers/gameState.h"
 #include <stdexcept>
 #include <sstream>
 #include <cstdlib>

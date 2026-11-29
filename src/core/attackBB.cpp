@@ -2,9 +2,9 @@
 // Created by Sven Hockers on 30/09/2025.
 //
 
-#include "core/attackBB.h"
-#include "core/bitboard.h"
-#include "core/gameState.h"
+#include "core/headers/attackBB.h"
+#include "core/headers/bitboard.h"
+#include "core/headers/gameState.h"
 
 namespace Core::AttackBB {
 

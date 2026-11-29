@@ -7,7 +7,7 @@
 
 #include <array>
 #include <cstdint>
-#include "core/gameState.h"
+#include "core/headers/gameState.h"
 
 namespace Tables {
 	class ZobristHasher {

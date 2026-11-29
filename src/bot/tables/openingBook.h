@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include <vector>
 #include <string>
-#include "core/move.h"
+#include "core/headers/move.h"
 
 namespace Tables {
     class OpeningBook {

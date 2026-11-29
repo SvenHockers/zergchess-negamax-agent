@@ -3,8 +3,8 @@
 // Basic idea is that the want to minimise / maximise the number of black pawns at the lower row ranks, by applying 2^n we can prioritise the lower row ranking pawns
 //
 
-#include "baseTypes.h"
-#include "gameState.h"
+#include "core/headers/baseTypes.h"
+#include "core/headers/gameState.h"
 #include "bot/evaluation/eval.h"
 
 // NOTE: I'm not sure in what capacity this would properly work for black side,

@@ -2,9 +2,9 @@
 // Created by Sven Hockers on 14/09/2025.
 //
 
-#include "parser.h"
-#include "baseTypes.h"
-#include "gameState.h"
+#include "core/headers/parser.h"
+#include "core/headers/baseTypes.h"
+#include "core/headers/gameState.h"
 #include <sstream>
 #include <iomanip>
 #include <iostream>

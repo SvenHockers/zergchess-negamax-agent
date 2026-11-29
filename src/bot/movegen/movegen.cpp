@@ -4,8 +4,8 @@
 
 #include "bot/movegen/movegen.h"
 #include "bot/movegen/bitboards.h"
-#include "core/bitboard.h"
-#include "core/attackBB.h"
+#include "core/headers/bitboard.h"
+#include "core/headers/attackBB.h"
 #include <cctype>
 
 using namespace Core;

@@ -2,7 +2,7 @@
 // Created by Sven Hockers on 28/09/2025.
 //
 
-#include "core/gameState.h"
+#include "core/headers/gameState.h"
 #include "bot/evaluation/eval.h"
 #include "bot/tables/hashing/zobrist.h"
 #include "bot/tables/transposition_table.h"

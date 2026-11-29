@@ -2,9 +2,9 @@
 // Created by Sven Hockers on 15/09/2025.
 //
 
-#include "gameState.h"
-#include "move.h"
-#include "parser.h"
+#include "core/headers/gameState.h"
+#include "core/headers/move.h"
+#include "core/headers/parser.h"
 #include <random>
 #include <algorithm>
 #include <sstream>

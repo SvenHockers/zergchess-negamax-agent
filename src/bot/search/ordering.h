@@ -7,7 +7,7 @@
 #ifndef ZERGCHESS_NEGAMAX_H
 #define ZERGCHESS_NEGAMAX_H
 
-#include "core/gameState.h"
+#include "core/headers/gameState.h"
 #include <vector>
 
 namespace Search {

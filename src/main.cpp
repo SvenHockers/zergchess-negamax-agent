@@ -2,9 +2,9 @@
 // Created by Sven Hockers on 03/09/2025.
 //
 
-#include "core/cli.h"
-#include "core/parser.h"
-#include "game.h"
+#include "core/headers/cli.h"
+#include "core/headers/parser.h"
+#include "core/headers/game.h"
 #include <iostream>
 
 int main() {

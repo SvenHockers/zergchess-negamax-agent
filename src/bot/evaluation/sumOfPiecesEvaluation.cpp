@@ -2,8 +2,8 @@
 // Created by Sven Hockers on 27/09/2025.
 //
 
-#include "baseTypes.h"
-#include "gameState.h"
+#include "core/headers/baseTypes.h"
+#include "core/headers/gameState.h"
 #include "bot/evaluation/eval.h"
 
 namespace Evaluation {

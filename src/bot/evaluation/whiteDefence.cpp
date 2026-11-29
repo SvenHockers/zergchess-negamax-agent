@@ -3,8 +3,8 @@
 // Idea is that white should preserve its pieces as much as possible (since it has less than black) yet should limit how much black can advance.
 //
 
-#include "baseTypes.h"
-#include "gameState.h"
+#include "core/headers/baseTypes.h"
+#include "core/headers/gameState.h"
 
 namespace Evaluation {
 	static int getPieceWeight(Core::PawnType pPiece) {

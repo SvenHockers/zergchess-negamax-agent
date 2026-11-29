@@ -2,8 +2,8 @@
 // Created by Sven Hockers on 02/10/2025.
 //
 
-#include "baseTypes.h"
-#include "gameState.h"
+#include "core/headers/baseTypes.h"
+#include "core/headers/gameState.h"
 
 namespace Evaluation {
 	static int getPieceWeight(Core::PawnType pPiece) {
